@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT EDEN: 90 DAYS — Photorealistic AI Survival Broadcast</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0b0f1a;
+      --content: #111827;
+      --card: #161e2e;
+      --border: rgba(255, 255, 255, 0.12);
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #6366f1;
+      --primary-foreground: #ffffff;
+      --success: #34d399;
+      --warning: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    @keyframes recPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    .rec-dot { animation: recPulse 1.05s ease-in-out infinite; }
+    .tab-btn[data-active="true"],
+    .cam-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-[1440px] mx-auto p-3 sm:p-4 space-y-3">
+    <!-- Top Broadcast Header Bar -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-bold bg-red-600 text-white shrink-0">
+          <span class="w-2 h-2 rounded-full bg-white rec-dot"></span> LIVE TELECAST
+        </span>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">PROJECT EDEN: 90 DAYS</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">Photorealistic Autonomous AI Survival Show · Investor Broadcast Demo</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span id="hdrDay" class="font-mono font-semibold px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">DAY 01 / 90 · 07:30 PM</span>
+        <span id="hdrSurvivors" class="font-mono font-semibold px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">6 / 6 ALIVE</span>
+        <span id="hdrViewers" class="font-mono font-semibold px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">👁 18,420</span>
+        <span id="hdrRevenue" class="font-mono font-semibold px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--success)]">$1,840</span>
+        <button id="btnWatchReel" class="px-2.5 py-1 rounded-lg bg-red-600 text-white hover:bg-red-500 font-semibold cursor-pointer">🎬 90-Day Reel</button>
+        <button id="btnPause" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-90 font-semibold cursor-pointer">Pause</button>
+        <button id="btnSpeed" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-90 font-mono font-semibold cursor-pointer">1×</button>
+        <button id="btnVoice" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-90 font-semibold cursor-pointer" title="Read live confessional monologues aloud">🔇 Voice</button>
+      </div>
+    </header>
+
+    <!-- Main Broadcast Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+      <!-- Left: Live Broadcast Video Monitor + Showrunner Bar + Photorealistic Cast Roster -->
+      <section class="lg:col-span-7 xl:col-span-8 space-y-3 min-w-0">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <!-- Camera Switcher Bar -->
+          <div class="px-3 py-2 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap py-0.5">
+              <button data-cam="wide" class="cam-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer" data-active="true">CAM 1 · Compound</button>
+              <button data-cam="firepit" class="cam-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer">CAM 2 · Firepit PTZ</button>
+              <button data-cam="arena" class="cam-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer">CAM 3 · Arena</button>
+              <button data-cam="confessional" class="cam-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer">CAM 4 · Diary Room</button>
+              <button data-cam="drone" class="cam-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer">CAM 5 · Drone Track</button>
+            </div>
+            <label class="inline-flex items-center gap-1.5 font-semibold text-[var(--muted-foreground)] cursor-pointer shrink-0">
+              <input id="chkAutoDir" type="checkbox" checked class="accent-[var(--primary)]" />
+              Auto-Director AI
+            </label>
+          </div>
+
+          <!-- 16:9 Live Broadcast Viewport -->
+          <div class="relative w-full bg-[#090d16]" style="aspect-ratio: 16 / 9;">
+            <canvas id="stage" class="w-full h-full block"></canvas>
+
+            <!-- Top-Left Broadcast Bug -->
+            <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 pointer-events-none text-xs">
+              <span id="camBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-black/75 text-white font-mono font-bold border border-white/15 backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-red-500 rec-dot"></span> CAM 01 · COMPOUND WIDE
+              </span>
+              <span id="phaseBadge" class="px-2 py-0.5 rounded bg-indigo-600/90 text-white font-semibold border border-white/15">CAMP SURVIVAL</span>
+              <span id="weatherBadge" class="px-2 py-0.5 rounded bg-black/75 text-slate-200 font-semibold border border-white/15 backdrop-blur-sm">🌙 DUSK · 6 RATIONS</span>
+            </div>
+
+            <!-- Top-Right Drama Meter + SMPTE Timecode -->
+            <div class="absolute top-3 right-3 bg-black/75 backdrop-blur-sm border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white pointer-events-none min-w-[136px]">
+              <div class="flex justify-between gap-2 font-mono">
+                <span class="text-slate-300">DRAMA</span>
+                <span id="dramaVal" class="font-bold text-amber-400">48%</span>
+              </div>
+              <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden mt-1">
+                <div id="dramaBar" class="h-full bg-amber-400 rounded-full transition-all duration-300" style="width:48%"></div>
+              </div>
+              <div id="smpteClock" class="font-mono text-[11px] text-slate-300 mt-1 text-right">TC 01:19:30:04</div>
+            </div>
+
+            <!-- Lower-Third TV Chyron -->
+            <div class="absolute bottom-3 left-3 right-3 pointer-events-none">
+              <div class="bg-black/82 backdrop-blur-md border-l-4 border-red-500 rounded-r-lg px-3.5 py-2 text-white shadow-xl">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span id="chyronTag" class="font-mono font-bold uppercase tracking-wider text-red-400">LIVE FEED · AUTO-DIRECTOR</span>
+                  <span id="chyronSub" class="font-mono text-slate-300">WATCHER-01 ON AIR</span>
+                </div>
+                <div id="chyronText" class="text-xs sm:text-sm font-semibold leading-snug mt-0.5">
+                  6 autonomous AI contestants locked inside Compound Eden — Day 1 rations distributed.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instant Investor Demo Trigger Bar -->
+          <div class="p-3 border-t border-[var(--border)] bg-[var(--card)] space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-[var(--muted-foreground)]">🎬 LIVE SHOWRUNNER &amp; AUDIENCE TRIGGERS</span>
+              <span class="font-mono text-[var(--muted-foreground)]">Click any event to direct live</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button id="actConfessional" class="px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 cursor-pointer">🎙️ Diary Room Cam</button>
+              <button id="actChallenge" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold hover:opacity-90 cursor-pointer">🏆 Survival Challenge</button>
+              <button id="actVote" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold hover:opacity-90 cursor-pointer">🗳️ Elimination Vote</button>
+              <button id="actSupply" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold hover:opacity-90 cursor-pointer">📦 Drop Rations ($25)</button>
+              <button id="actLeak" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold hover:opacity-90 cursor-pointer">🗡️ Leak Secret ($100)</button>
+              <button id="actStorm" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold hover:opacity-90 cursor-pointer">⛈️ Blackout Storm ($50)</button>
+              <button id="actSkipDay" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold hover:opacity-90 cursor-pointer">⏩ +1 Day</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Elimination Council Voting Panel -->
+        <div id="votePanel" class="hidden bg-[var(--card)] border-2 border-[var(--warning)] rounded-xl p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">🗳️ LIVE ELIMINATION COUNCIL — AUDIENCE VOTE</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Bots vote using their live Trust Matrix. Cast the weighted Audience Vote to tip the eviction!</p>
+            </div>
+            <button id="btnCancelVote" class="text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] cursor-pointer">Close</button>
+          </div>
+          <div id="voteButtons" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- Photorealistic Cast Roster Strip -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold">CAST ROSTER — CLICK "🎙️ DIARY" TO INTERVIEW ANY CONTESTANT LIVE</span>
+            <span class="text-[var(--muted-foreground)]">🛡️ Immunity = Safe</span>
+          </div>
+          <div id="rosterGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+      </section>
+
+      <!-- Right: 3-Tab Broadcast Control & Investor ROI Deck -->
+      <aside class="lg:col-span-5 xl:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden min-w-0">
+        <div class="p-2 border-b border-[var(--border)] flex gap-1 overflow-x-auto whitespace-nowrap text-xs">
+          <button data-tab="feed" class="tab-btn flex-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer" data-active="true">📺 Live Feed</button>
+          <button data-tab="alliances" class="tab-btn flex-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer">🕸️ Alliances</button>
+          <button data-tab="investors" class="tab-btn flex-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer">📊 Investor ROI</button>
+        </div>
+
+        <!-- TAB 1: LIVE BROADCAST FEED & AUDIENCE CHAT -->
+        <div id="tab-feed" class="tab-pane p-3 space-y-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold">STORYLINE &amp; DRAMA LOG</span>
+              <span class="text-[var(--muted-foreground)]">Auto-Director curated</span>
+            </div>
+            <div id="storyLog" class="h-[225px] overflow-y-auto bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5 space-y-2 text-xs"></div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold">LIVE TELECAST CHAT</span>
+              <span id="chatViewers" class="font-mono text-[var(--muted-foreground)]">18.4k live</span>
+            </div>
+            <div id="chatLog" class="h-[195px] overflow-y-auto bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5 space-y-1.5 text-xs"></div>
+            <form id="chatForm" class="flex gap-1.5">
+              <input id="chatInput" type="text" placeholder="Type: 'drop food', 'storm', 'expose', 'maya'..." class="flex-1 min-w-0 px-2.5 py-1.5 text-xs rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+              <button type="submit" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Send</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB 2: PHOTOREALISTIC ALLIANCE & TRUST NETWORK GRAPH -->
+        <div id="tab-alliances" class="tab-pane hidden p-3 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold">LIVE SOCIAL TRUST GRAPH</span>
+            <span class="text-[var(--muted-foreground)]"><span class="text-emerald-500 font-semibold">● Ally</span> · <span class="text-red-500 font-semibold">● Rival</span></span>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2 flex justify-center">
+            <svg id="trustSvg" viewBox="0 0 340 265" class="w-full max-w-[340px] h-auto"></svg>
+          </div>
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold">ACTIVE SECRET ALLIANCES &amp; RIVALRIES</div>
+            <div id="allianceSummary" class="space-y-1.5 text-xs max-h-[205px] overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: INVESTOR METRICS & 90-DAY UNIT ECONOMICS -->
+        <div id="tab-investors" class="tab-pane hidden p-3 space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-2">
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+              <div class="text-[var(--muted-foreground)]">Simulated Live Rev</div>
+              <div id="kpiRev" class="text-base font-bold font-mono text-[var(--success)] mt-0.5">$1,840</div>
+              <div class="text-[var(--muted-foreground)]">Drops + Ads + Subs</div>
+            </div>
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+              <div class="text-[var(--muted-foreground)]">Peak Concurrents</div>
+              <div id="kpiPeak" class="text-base font-bold font-mono mt-0.5">18,420</div>
+              <div class="text-[var(--muted-foreground)]">Live telecast viewers</div>
+            </div>
+          </div>
+
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-2.5">
+            <div class="font-bold">90-DAY SEASON UNIT ECONOMICS MODEL</div>
+
+            <label class="block space-y-1">
+              <div class="flex justify-between">
+                <span class="text-[var(--muted-foreground)]">Avg Concurrent Viewers</span>
+                <span id="lblViewers" class="font-mono font-bold">20,000</span>
+              </div>
+              <input id="slViewers" type="range" min="2000" max="100000" step="1000" value="20000" class="w-full accent-[var(--primary)]" />
+            </label>
+
+            <label class="block space-y-1">
+              <div class="flex justify-between">
+                <span class="text-[var(--muted-foreground)]">Paid Twist / Drop Rate (per 1k viewers/hr)</span>
+                <span id="lblDrops" class="font-mono font-bold">$20 / hr</span>
+              </div>
+              <input id="slDrops" type="range" min="4" max="60" step="2" value="20" class="w-full accent-[var(--primary)]" />
+            </label>
+
+            <label class="block space-y-1">
+              <div class="flex justify-between">
+                <span class="text-[var(--muted-foreground)]">Photoreal Render Pipeline</span>
+                <span id="lblTier" class="font-mono font-bold">UE5 MetaHuman</span>
+              </div>
+              <select id="selTier" class="w-full px-2 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-xs">
+                <option value="webgl">Tier 1: Stylized 3D WebGL ($4.2k / 90d GPU)</option>
+                <option value="ue5" selected>Tier 2: UE5 MetaHuman + Audio2Face ($14.5k / 90d)</option>
+                <option value="hybrid">Tier 3: UE5 + Live Neural Video Confessional ($22k / 90d)</option>
+              </select>
+            </label>
+
+            <div class="pt-2 border-t border-[var(--border)] space-y-1.5">
+              <div class="flex justify-between">
+                <span class="text-[var(--muted-foreground)]">Est. 90-Day Revenue (Ads + Paid Drops + Subs)</span>
+                <span id="outRev" class="font-mono font-bold text-[var(--success)]">$990,000</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-[var(--muted-foreground)]">Est. 90-Day COGS (Tiered LLM + TTS + GPU)</span>
+                <span id="outCost" class="font-mono font-bold text-[var(--warning)]">$30,100</span>
+              </div>
+              <div class="flex justify-between text-sm pt-1 border-t border-[var(--border)]">
+                <span class="font-bold">Projected 90-Day Gross Margin</span>
+                <span id="outMargin" class="font-mono font-bold text-[var(--success)]">97.0%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="font-bold">HOW FULL 24/7 PHOTOREAL BROADCAST WORKS</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+              <li><strong class="text-[var(--foreground)]">Compound &amp; Arena:</strong> Unreal Engine 5 MetaHumans controlled by our deterministic survival + memory engine.</li>
+              <li><strong class="text-[var(--foreground)]">Diary Room Close-Ups:</strong> Real-time Audio2Face / neural talking-head video + cloned voices for lifelike confessionals.</li>
+              <li><strong class="text-[var(--foreground)]">Zero-Script 90-Day Arc:</strong> Scarce rations, alliances, challenges &amp; live audience paid twists run 24/7 on YouTube/Twitch.</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 90-Day Time-Lapse Video Modal -->
+  <div id="reelModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-4xl w-full overflow-hidden shadow-2xl">
+      <div class="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between">
+        <strong class="text-sm">🎬 PROJECT EDEN: 90 DAYS — Investor Time-Lapse Pitch Reel (720p)</strong>
+        <button id="btnCloseReel" class="px-2.5 py-1 text-xs rounded-md border border-[var(--border)] bg-[var(--content)] cursor-pointer">Close ✕</button>
+      </div>
+      <video id="reelVideo" src="./project_eden_90day_timelapse.mp4" controls playsinline class="w-full bg-black block" style="max-height:75vh;"></video>
+    </div>
+  </div>
+
+  <script>
+    // Embedded photorealistic broadcast assets (compressed JPEG data URIs)
+    const ASSETS = {
+  "maya": "./assets/maya.jpg",
+  "marcus": "./assets/marcus.jpg",
+  "zara": "./assets/zara.jpg",
+  "devon": "./assets/devon.jpg",
+  "elena": "./assets/elena.jpg",
+  "kai": "./assets/kai.jpg",
+  "compound": "./assets/compound.jpg",
+  "arena": "./assets/arena.jpg"
+};
+
+    const IMG = {};
+    for (const [k, src] of Object.entries(ASSETS)) {
+      const im = new Image();
+      im.src = src;
+      IMG[k] = im;
+    }
+
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+
+    const INITIAL_CAST = [
+      {
+        id: 'maya', name: 'Maya', fullName: 'Maya Vance', role: 'Strategist',
+        color: '#e11d48', traits: { loyalty: 30, ambition: 92, deception: 88, survival: 62 }, voicePitch: 1.12,
+      },
+      {
+        id: 'marcus', name: 'Marcus', fullName: 'Marcus Cole', role: 'Provider',
+        color: '#0284c7', traits: { loyalty: 88, ambition: 58, deception: 18, survival: 94 }, voicePitch: 0.84,
+      },
+      {
+        id: 'zara', name: 'Zara', fullName: 'Zara Lin', role: 'Wildcard',
+        color: '#9333ea', traits: { loyalty: 45, ambition: 76, deception: 74, survival: 55 }, voicePitch: 1.22,
+      },
+      {
+        id: 'devon', name: 'Devon', fullName: 'Devon Brooks', role: 'Slacker',
+        color: '#d97706', traits: { loyalty: 52, ambition: 40, deception: 64, survival: 32 }, voicePitch: 0.94,
+      },
+      {
+        id: 'elena', name: 'Elena', fullName: 'Elena Novak', role: 'Empath',
+        color: '#059669', traits: { loyalty: 90, ambition: 52, deception: 22, survival: 74 }, voicePitch: 1.08,
+      },
+      {
+        id: 'kai', name: 'Kai', fullName: 'Kai Sterling', role: 'Lone Wolf',
+        color: '#0d9488', traits: { loyalty: 36, ambition: 86, deception: 55, survival: 90 }, voicePitch: 0.90,
+      },
+    ];
+
+    // Normalized (u, v) coordinates calibrated precisely to compound_wide_clean (16:9)
+    const COMPOUND_ZONES = {
+      firepit: [
+        { u: 0.415, v: 0.61 }, { u: 0.455, v: 0.555 }, { u: 0.555, v: 0.555 },
+        { u: 0.605, v: 0.61 }, { u: 0.57, v: 0.68 }, { u: 0.455, v: 0.68 },
+      ],
+      rations: { u: 0.255, v: 0.685 },
+      bunks: [
+        { u: 0.265, v: 0.535 }, { u: 0.345, v: 0.505 }, { u: 0.42, v: 0.485 },
+      ],
+      confessional: { u: 0.675, v: 0.505 },
+      arenaPad: [
+        { u: 0.72, v: 0.76 }, { u: 0.785, v: 0.78 }, { u: 0.71, v: 0.84 },
+        { u: 0.78, v: 0.86 }, { u: 0.835, v: 0.76 }, { u: 0.675, v: 0.80 },
+      ],
+      whisperCorner: { u: 0.515, v: 0.47 },
+    };
+
+    // Normalized (u, v) stations calibrated precisely to arena_challenge_cam (16:9)
+    const ARENA_SPOTS = [
+      { u: 0.30, v: 0.63 }, { u: 0.41, v: 0.69 }, { u: 0.54, v: 0.72 },
+      { u: 0.67, v: 0.66 }, { u: 0.36, v: 0.54 }, { u: 0.64, v: 0.54 },
+    ];
+
+    const state = {
+      day: 1,
+      hour: 19.5,
+      paused: false,
+      speed: 1,
+      voiceEnabled: false,
+      cameraMode: 'wide',
+      autoDirector: true,
+      followId: 'maya',
+      drama: 48,
+      viewers: 18420,
+      peakViewers: 18420,
+      liveRevenue: 1840,
+      rations: 6,
+      stormTimer: 0,
+      lightning: 0,
+      droneAngle: 0.6,
+      droneBeam: null, // { u, v, color, timer }
+      phase: 'living', // 'living' | 'challenge' | 'confessional' | 'vote'
+      challenge: null,
+      confessional: null, // { id, text, mood, timer, elapsed, totalDur }
+      chyronTag: 'LIVE FEED · AUTO-DIRECTOR',
+      chyronSub: 'WATCHER-01 ON AIR',
+      chyronText: '6 autonomous AI contestants locked inside Compound Eden — Day 1 rations distributed.',
+      contestants: [],
+      trust: {},
+      storyLog: [],
+      chatLog: [],
+      voteOpen: false,
+      nextAutoEventIn: 4.5, // Quickly showcases Diary Room / Survival Game right after opening!
+      chatAccum: 0,
+      sparks: Array.from({ length: 24 }, () => ({
+        x: 0, y: 0, vx: 0, vy: 0, life: Math.random(),
+      })),
+      camZoom: 1,
+      camCenterU: 0.5,
+      camCenterV: 0.5,
+    };
+
+    function initSim() {
+      state.contestants = INITIAL_CAST.map((c, idx) => ({
+        ...c,
+        alive: true,
+        immune: false,
+        hunger: 72 + Math.round(Math.random() * 18),
+        stamina: 78 + Math.round(Math.random() * 16),
+        morale: 70 + Math.round(Math.random() * 18),
+        u: COMPOUND_ZONES.firepit[idx].u,
+        v: COMPOUND_ZONES.firepit[idx].v,
+        tu: COMPOUND_ZONES.firepit[idx].u,
+        tv: COMPOUND_ZONES.firepit[idx].v,
+        au: ARENA_SPOTS[idx].u,
+        av: ARENA_SPOTS[idx].v,
+        walkPhase: Math.random() * 10,
+        moving: false,
+        bubble: idx === 0 ? 'Reading the room... 👀' : idx === 3 ? 'Where are the snacks?' : 'Day 1 starts now 🔥',
+        bubbleTimer: 4.2,
+        actionTimer: 2 + Math.random() * 3,
+        mood: 'neutral',
+      }));
+
+      for (const a of state.contestants) {
+        state.trust[a.id] = {};
+        for (const b of state.contestants) {
+          if (a.id === b.id) continue;
+          state.trust[a.id][b.id] = 10 + Math.round((Math.random() - 0.45) * 45);
+        }
+      }
+      setTrust('maya', 'zara', 62);
+      setTrust('marcus', 'elena', 68);
+      setTrust('marcus', 'devon', -42);
+      setTrust('maya', 'kai', -36);
+
+      addStory('DAY 1', 'WATCHER-01 locked Compound Eden for 90 days. 6 ration crates stocked in the steel locker.', 'system');
+      addStory('ALLIANCE', 'Maya & Zara quietly formed an early pact behind the firepit benches.', 'alliance');
+      addChat('@reality_addict', 'WAIT these contestants actually look like a real Netflix survival show 😳');
+      addChat('@vc_partner', 'Click Diary Room Cam — the photorealistic confessional feed is insane');
+      addChat('@team_marcus', 'Marcus is already carrying camp while Devon eyes the ration locker 💀');
+    }
+
+    function aliveCast() { return state.contestants.filter((c) => c.alive); }
+    function getById(id) { return state.contestants.find((c) => c.id === id); }
+
+    function setTrust(a, b, val) {
+      if (!state.trust[a] || !state.trust[b]) return;
+      const cl = Math.max(-100, Math.min(100, Math.round(val)));
+      state.trust[a][b] = cl;
+      state.trust[b][a] = Math.max(-100, Math.min(100, Math.round((state.trust[b][a] + cl) / 2)));
+    }
+    function shiftTrust(a, b, delta) {
+      if (!state.trust[a]) return;
+      setTrust(a, b, (state.trust[a][b] || 0) + delta);
+    }
+
+    function formatClock() {
+      const m = Math.floor(state.hour * 60);
+      const h24 = Math.floor(m / 60) % 24;
+      const mm = m % 60;
+      return `${String(h24 % 12 || 12).padStart(2, '0')}:${String(mm).padStart(2, '0')} ${h24 >= 12 ? 'PM' : 'AM'}`;
+    }
+
+    function setChyron(tag, text, sub = 'WATCHER-01 ON AIR') {
+      state.chyronTag = tag;
+      state.chyronText = text;
+      state.chyronSub = sub;
+    }
+
+    function addStory(tag, text, kind = 'normal') {
+      state.storyLog.unshift({ time: `D${state.day} ${formatClock()}`, tag, text, kind });
+      if (state.storyLog.length > 24) state.storyLog.pop();
+      renderStoryLog();
+    }
+
+    function addChat(user, text, isPaid = false) {
+      state.chatLog.push({ user, text, isPaid });
+      if (state.chatLog.length > 34) state.chatLog.shift();
+      renderChatLog();
+    }
+
+    function bumpDrama(amount, viewerBoost = 0) {
+      state.drama = Math.max(12, Math.min(100, state.drama + amount));
+      if (viewerBoost) {
+        state.viewers = Math.max(5000, Math.round(state.viewers + viewerBoost));
+        state.peakViewers = Math.max(state.peakViewers, state.viewers);
+      }
+    }
+
+    function speakText(text, pitch = 1.0) {
+      if (!state.voiceEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.pitch = pitch;
+        u.rate = 1.04;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    function getBestAllyAndRival(c) {
+      const others = aliveCast().filter((o) => o.id !== c.id);
+      if (others.length === 0) return { ally: null, rival: null };
+      let ally = others[0], rival = others[0];
+      for (const o of others) {
+        if ((state.trust[c.id][o.id] || 0) > (state.trust[c.id][ally.id] || 0)) ally = o;
+        if ((state.trust[c.id][o.id] || 0) < (state.trust[c.id][rival.id] || 0)) rival = o;
+      }
+      return { ally, rival };
+    }
+
+    // =========================================================================
+    // REALITY SHOW EVENTS
+    // =========================================================================
+
+    function startSurvivalChallenge() {
+      const cast = aliveCast();
+      if (cast.length < 2) return;
+      state.confessional = null;
+      state.voteOpen = false;
+      document.getElementById('votePanel').classList.add('hidden');
+
+      const types = ['dilemma', 'endurance', 'scavenger'];
+      const pick = types[Math.floor(Math.random() * types.length)];
+      const names = {
+        dilemma: "PRISONER'S RATION DILEMMA",
+        endurance: 'SHRINKING LED PLATFORM ENDURANCE',
+        scavenger: 'IMMUNITY PEDESTAL SPRINT',
+      };
+
+      state.phase = 'challenge';
+      state.challenge = {
+        type: pick,
+        name: names[pick],
+        timer: 6.5,
+        resolved: false,
+        choices: {},
+        winnerId: null,
+      };
+
+      cast.forEach((c, i) => {
+        c.immune = false;
+        const pad = COMPOUND_ZONES.arenaPad[i % COMPOUND_ZONES.arenaPad.length];
+        c.tu = pad.u;
+        c.tv = pad.v;
+        c.au = ARENA_SPOTS[i % ARENA_SPOTS.length].u;
+        c.av = ARENA_SPOTS[i % ARENA_SPOTS.length].v;
+        c.bubble = pick === 'dilemma' ? 'Share or Steal? 🤔' : pick === 'endurance' ? 'Holding balance! 💪' : 'Eyes on Immunity! 🏃';
+        c.bubbleTimer = 5.5;
+      });
+
+      if (state.autoDirector) setCamera('arena');
+      state.droneBeam = { u: 0.76, v: 0.80, color: '#f59e0b', timer: 2.2 };
+      setChyron('SURVIVAL CHALLENGE LIVE', `${names[pick]} — Winner claims Immunity & +2 Rations!`, 'CAM 03 · CHALLENGE ARENA');
+      addStory('GAME', `WATCHER-01 launched ${names[pick]} in the illuminated Challenge Arena!`, 'game');
+      addChat('@arena_hype', `🏆 ${names[pick]} IS LIVE ON CAM 3!! Let's gooo!`);
+      bumpDrama(24, 2800);
+      state.liveRevenue += 210;
+    }
+
+    function resolveSurvivalChallenge() {
+      const ch = state.challenge;
+      if (!ch || ch.resolved) return;
+      ch.resolved = true;
+      const cast = aliveCast();
+      if (cast.length === 0) return;
+
+      if (ch.type === 'dilemma') {
+        const stealers = [], sharers = [];
+        for (const c of cast) {
+          const stealProb = (c.traits.deception * 0.65 + (100 - c.hunger) * 0.4 - c.traits.loyalty * 0.35) / 100;
+          const choice = Math.random() < Math.max(0.14, Math.min(0.84, stealProb)) ? 'STEAL' : 'SHARE';
+          ch.choices[c.id] = choice;
+          if (choice === 'STEAL') stealers.push(c);
+          else sharers.push(c);
+          c.bubble = choice === 'STEAL' ? 'CHOSE STEAL! 🗡️' : 'CHOSE SHARE 🤝';
+          c.bubbleTimer = 5.5;
+        }
+        let winner;
+        if (stealers.length === 1) {
+          winner = stealers[0];
+          winner.immune = true;
+          winner.hunger = Math.min(100, winner.hunger + 26);
+          state.rations += 1;
+          for (const s of sharers) shiftTrust(s.id, winner.id, -34);
+          setChyron('BETRAYAL IN THE ARENA', `${winner.fullName} was the ONLY one to STEAL — wins Immunity as trust collapses!`, 'DRAMA SPIKE');
+          addStory('BETRAYAL', `${winner.name} chose STEAL while everyone else SHARED! House trust plummeted.`, 'drama');
+          addChat('@chaos_tv', `NO WAY ${winner.name.toUpperCase()} ACTUALLY STOLE IT 💀🔥`);
+          bumpDrama(34, 4100);
+        } else if (stealers.length === 0) {
+          winner = [...cast].sort((a, b) => b.traits.loyalty - a.traits.loyalty)[0];
+          winner.immune = true;
+          state.rations += 3;
+          for (const a of cast) for (const b of cast) if (a.id !== b.id) shiftTrust(a.id, b.id, 14);
+          setChyron('RARE ALLIANCE TRUCE', `Every contestant chose SHARE! +3 bonus rations & ${winner.name} earns Immunity.`, 'HIGH TRUST');
+          addStory('TRUCE', `Unanimous SHARE in the Ration Dilemma! +3 Rations unlocked.`, 'alliance');
+        } else {
+          winner = [...stealers].sort((a, b) => b.traits.ambition - a.traits.ambition)[0];
+          winner.immune = true;
+          state.rations += 1;
+          for (const s of stealers) for (const o of cast) if (s.id !== o.id) shiftTrust(s.id, o.id, -18);
+          setChyron('DOUBLE-CROSS CHAOS', `${stealers.map((s) => s.name).join(' & ')} both chose STEAL! ${winner.name} claims Immunity.`, 'ARENA DRAMA');
+          addStory('CHAOS', `${stealers.map((s) => s.name).join(', ')} all tried to STEAL! ${winner.name} grabbed Immunity.`, 'drama');
+          addChat('@popcorn_ready', `THEY ALL TRIED TO BACKSTAB EACH OTHER 😭🍿`);
+          bumpDrama(28, 3100);
+        }
+        ch.winnerId = winner.id;
+      } else {
+        const scored = cast
+          .map((c) => ({ c, score: c.traits.survival * 0.65 + c.stamina * 0.4 + Math.random() * 36 }))
+          .sort((a, b) => b.score - a.score);
+        const winner = scored[0].c;
+        const runnerUp = scored[1]?.c;
+        winner.immune = true;
+        ch.winnerId = winner.id;
+        state.rations += 2;
+        for (const { c } of scored) {
+          c.stamina = Math.max(15, c.stamina - 15);
+          c.hunger = Math.max(10, c.hunger - 7);
+        }
+        winner.morale = Math.min(100, winner.morale + 20);
+        winner.bubble = 'IMMUNITY WON! 🛡️';
+        winner.bubbleTimer = 5.5;
+        if (runnerUp) {
+          shiftTrust(runnerUp.id, winner.id, -12);
+          runnerUp.bubble = 'So close... 😤';
+          runnerUp.bubbleTimer = 4.5;
+        }
+        setChyron('IMMUNITY WINNER', `${winner.fullName} outlasts ${runnerUp ? runnerUp.name : 'everyone'} in ${ch.name}! (+2 Rations)`, 'IMMUNITY LOCKED');
+        addStory('WINNER', `${winner.name} won ${ch.name} and claimed the Immunity Necklace!`, 'game');
+        addChat('@eden_live', `🛡️ ${winner.name.toUpperCase()} DOMINATED THAT CHALLENGE!!`);
+        bumpDrama(18, 2200);
+      }
+
+      setTimeout(() => {
+        if (state.phase === 'challenge') {
+          state.phase = 'living';
+          state.challenge = null;
+          const winner = getById(ch.winnerId);
+          if (winner && winner.alive) {
+            const { rival } = getBestAllyAndRival(winner);
+            triggerConfessional(rival && Math.random() < 0.55 ? rival.id : winner.id);
+          }
+        }
+      }, 2800);
+    }
+
+    function triggerConfessional(specificId) {
+      const cast = aliveCast();
+      if (cast.length === 0) return;
+      const c = (specificId && getById(specificId)?.alive ? getById(specificId) : cast[Math.floor(Math.random() * cast.length)]);
+      const { ally, rival } = getBestAllyAndRival(c);
+
+      let lines = [];
+      let mood = 'scheming';
+
+      if (c.immune) {
+        mood = 'happy';
+        lines = [
+          `This Immunity Necklace feels heavy, and I love it. ${rival ? rival.name : 'Everyone'} thought I was an easy target — watch me control tonight's eviction.`,
+          `Winning Immunity changes the entire house. ${ally ? ally.name : 'My alliance'} and I now decide who walks out that gate on Day ${state.day}.`,
+        ];
+      } else if (state.rations <= 2) {
+        mood = 'angry';
+        lines = [
+          `We are down to ${state.rations} ration crates and ${rival ? rival.name : 'half this camp'} still acts like this is a vacation. Somebody is getting blindsided.`,
+          `Hunger is exposing everybody in here. I trust ${ally ? ally.name : 'barely anyone'}, and I am watching that steel locker all night.`,
+        ];
+      } else if (c.traits.deception > 70 && rival) {
+        mood = 'scheming';
+        lines = [
+          `${rival.name} honestly thinks we're working together. Meanwhile ${ally ? ally.name + ' and I' : 'my real alliance'} already have the numbers to blindside them.`,
+          `Let them fight around the firepit. I'm smiling to ${rival.name}'s face while quietly lining up votes before Day ${state.day + 3}.`,
+        ];
+      } else {
+        mood = ally && (state.trust[c.id][ally.id] || 0) > 40 ? 'happy' : 'nervous';
+        lines = [
+          `Day ${state.day} inside Compound Eden and the paranoia is real. ${ally ? ally.name + ' has my back,' : 'I have to stay sharp,'} because ${rival ? rival.name : 'someone'} is definitely playing both sides.`,
+          `Every time that drone hovers overhead, people change their story. If the live audience drops a twist tonight, everything flips.`,
+        ];
+      }
+
+      const text = lines[Math.floor(Math.random() * lines.length)];
+      c.tu = COMPOUND_ZONES.confessional.u;
+      c.tv = COMPOUND_ZONES.confessional.v;
+      c.u = COMPOUND_ZONES.confessional.u;
+      c.v = COMPOUND_ZONES.confessional.v;
+      c.mood = mood;
+      c.bubble = 'In Diary Room 🎙️';
+      c.bubbleTimer = 6.5;
+
+      state.phase = 'confessional';
+      state.confessional = {
+        id: c.id,
+        text,
+        mood,
+        timer: 7.0,
+        elapsed: 0,
+        totalDur: 7.0,
+      };
+
+      if (state.autoDirector) setCamera('confessional');
+      setChyron(`DIARY ROOM · ${c.fullName.toUpperCase()} (${c.role.toUpperCase()})`, `"${text}"`, 'CAM 04 · PHOTOREAL CONFESSIONAL');
+      addStory('DIARY ROOM', `${c.name}: "${text}"`, 'confessional');
+      addChat('@diary_fan', `🎙️ ${c.name} spilling EVERYTHING in the Diary Room right now!!`);
+      speakText(text, c.voicePitch);
+      bumpDrama(14, 1700);
+    }
+
+    function openEliminationVote() {
+      const cast = aliveCast();
+      if (cast.length <= 2) {
+        addStory('FINALE', `Only ${cast.length} finalists remain for the Day 90 Grand Finale!`, 'game');
+        return;
+      }
+      state.phase = 'vote';
+      state.confessional = null;
+      state.voteOpen = true;
+      const panel = document.getElementById('votePanel');
+      const box = document.getElementById('voteButtons');
+      panel.classList.remove('hidden');
+
+      box.innerHTML = cast
+        .map((c) => {
+          const disabled = c.immune ? 'disabled' : '';
+          return `<button data-evict="${c.id}" ${disabled} class="p-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-left hover:border-red-500 disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed flex items-center gap-2">
+            <img src="${ASSETS[c.id] || ''}" alt="${c.name}" class="w-10 h-10 rounded-full object-cover object-top border-2 shrink-0" style="border-color:${c.immune ? '#fbbf24' : c.color}" />
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-xs flex items-center justify-between gap-1">
+                <span class="truncate">${c.name}</span>
+                <span class="shrink-0">${c.immune ? '🛡️ Safe' : 'Evict'}</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] truncate">${c.role} · Morale ${Math.round(c.morale)}%</div>
+            </div>
+          </button>`;
+        })
+        .join('');
+
+      box.querySelectorAll('button[data-evict]').forEach((btn) => {
+        btn.onclick = () => executeEviction(btn.dataset.evict);
+      });
+
+      if (state.autoDirector) setCamera('firepit');
+      cast.forEach((c, i) => {
+        const fp = COMPOUND_ZONES.firepit[i % COMPOUND_ZONES.firepit.length];
+        c.tu = fp.u;
+        c.tv = fp.v;
+        c.bubble = c.immune ? 'Safe tonight 🛡️' : 'Sweating the vote... 😰';
+        c.bubbleTimer = 6;
+      });
+      setChyron('ELIMINATION COUNCIL LIVE', 'Tribal firepit eviction underway! Cast the Audience Vote below.', 'LIVE AUDIENCE VOTE');
+      addChat('@vote_now', '🗳️ TRIBAL COUNCIL!! Cast your live eviction vote now!!');
+      bumpDrama(30, 4600);
+      state.liveRevenue += 350;
+    }
+
+    function executeEviction(audienceTargetId) {
+      const cast = aliveCast();
+      const tally = {};
+      for (const c of cast) tally[c.id] = 0;
+      if (audienceTargetId && tally[audienceTargetId] !== undefined && !getById(audienceTargetId)?.immune) {
+        tally[audienceTargetId] += 2;
+      }
+
+      const voteLog = [];
+      for (const voter of cast) {
+        const eligible = cast.filter((o) => o.id !== voter.id && !o.immune);
+        if (eligible.length === 0) continue;
+        eligible.sort((a, b) => (state.trust[voter.id][a.id] || 0) - (state.trust[voter.id][b.id] || 0));
+        const target = eligible[0];
+        tally[target.id] = (tally[target.id] || 0) + 1;
+        voteLog.push(`${voter.name}→${target.name}`);
+      }
+
+      const sorted = Object.entries(tally)
+        .filter(([id]) => !getById(id)?.immune)
+        .sort((a, b) => b[1] - a[1]);
+
+      const evicted = getById(sorted[0][0]);
+      if (evicted) {
+        evicted.alive = false;
+        state.droneBeam = { u: evicted.u, v: evicted.v, color: '#ef4444', timer: 2.2 };
+        setChyron(
+          'EVICTION CONFIRMED',
+          `${evicted.fullName} has been EVICTED on Day ${state.day} (${sorted[0][1]} votes)! ${aliveCast().length} remain.`,
+          voteLog.slice(0, 4).join(' · ')
+        );
+        addStory('EVICTED', `${evicted.fullName} was voted out (${sorted[0][1]} votes). Ballots: ${voteLog.join(', ')}.`, 'drama');
+        addChat('@shocked_viewer', `NOOOO ${evicted.name.toUpperCase()} ACTUALLY GOT BLINDSIDED!! 😭`);
+        speakText(`I cannot believe you all blindsided me on Day ${state.day}. Good luck surviving without me.`, evicted.voicePitch);
+      }
+
+      for (const c of aliveCast()) c.immune = false;
+      state.voteOpen = false;
+      state.phase = 'living';
+      document.getElementById('votePanel').classList.add('hidden');
+      bumpDrama(22, 2800);
+      renderRoster();
+      renderTrustGraph();
+    }
+
+    function triggerSponsoredDrop() {
+      state.rations += 4;
+      state.liveRevenue += 25;
+      state.droneBeam = { u: COMPOUND_ZONES.rations.u, v: COMPOUND_ZONES.rations.v, color: '#10b981', timer: 2.2 };
+      for (const c of aliveCast()) {
+        c.morale = Math.min(100, c.morale + 10);
+        c.hunger = Math.min(100, c.hunger + 18);
+        c.tu = COMPOUND_ZONES.rations.u + (Math.random() - 0.5) * 0.11;
+        c.tv = COMPOUND_ZONES.rations.v + (Math.random() - 0.5) * 0.08;
+        c.bubble = 'SPONSOR CRATE! 📦🔥';
+        c.bubbleTimer = 4.2;
+      }
+      if (state.autoDirector) setCamera('wide');
+      setChyron('AUDIENCE SUPPLY DROP ($25)', 'Live viewer sponsored +4 Emergency Rations via WATCHER-01 tractor beam!', 'MONETIZED TWIST');
+      addStory('SPONSOR $25', 'Audience dropped +4 Ration Crates! Contestants rushed the steel locker.', 'sponsor');
+      addChat('💎 Investor_VIP', 'Dropped $25 Emergency Rations crate! Feed the camp! 📦', true);
+      bumpDrama(10, 1100);
+    }
+
+    function triggerLeakSecret() {
+      const cast = aliveCast();
+      if (cast.length < 3) return;
+      state.liveRevenue += 100;
+      const schemer = [...cast].sort((a, b) => b.traits.deception - a.traits.deception)[0];
+      const { ally, rival } = getBestAllyAndRival(schemer);
+      state.droneBeam = { u: schemer.u, v: schemer.v, color: '#f43f5e', timer: 2.4 };
+
+      for (const other of cast) {
+        if (other.id !== schemer.id) shiftTrust(other.id, schemer.id, -26);
+      }
+      schemer.mood = 'nervous';
+      schemer.bubble = 'WHO LEAKED THAT?! 😳';
+      schemer.bubbleTimer = 5.2;
+      if (rival) {
+        rival.mood = 'angry';
+        rival.tu = Math.min(0.85, schemer.u + 0.06);
+        rival.tv = schemer.v + 0.02;
+        rival.bubble = `I KNEW IT, ${schemer.name.toUpperCase()}!! 🤬`;
+        rival.bubbleTimer = 5.2;
+      }
+      state.followId = schemer.id;
+      if (state.autoDirector) setCamera('drone');
+      setChyron(
+        'AUDIENCE TWIST ($100) · SECRET LEAKED',
+        `WATCHER-01 broadcast ${schemer.name}'s private Diary Room clip plotting with ${ally ? ally.name : 'an ally'} against ${rival ? rival.name : 'camp'}!`,
+        'CHAOS OVERRIDE'
+      );
+      addStory('LEAK $100', `Audience paid $100 to play ${schemer.name}'s private confessional over camp loudspeakers!`, 'drama');
+      addChat('💎 MegaDonor', 'PAID $100 TO LEAK THE SECRET ALLIANCE!! WATCH THE FIREWORKS 🍿🔥', true);
+      bumpDrama(40, 5600);
+      renderTrustGraph();
+    }
+
+    function triggerBlackoutStorm() {
+      state.stormTimer = 8.5;
+      state.lightning = 1.0;
+      state.liveRevenue += 50;
+      state.droneBeam = { u: 0.505, v: 0.60, color: '#818cf8', timer: 1.9 };
+      aliveCast().forEach((c, i) => {
+        const fp = COMPOUND_ZONES.firepit[i % COMPOUND_ZONES.firepit.length];
+        c.morale = Math.max(10, c.morale - 14);
+        c.stamina = Math.max(15, c.stamina - 8);
+        c.tu = fp.u;
+        c.tv = fp.v;
+        c.bubble = 'Floodlights out!! ⛈️';
+        c.bubbleTimer = 4.5;
+      });
+      if (state.autoDirector) setCamera('firepit');
+      setChyron('AUDIENCE TWIST ($50) · BLACKOUT STORM', 'Camp floodlights cut! Contestants huddled around the firepit in pouring rain.', 'WEATHER OVERRIDE');
+      addStory('STORM $50', 'Audience triggered a Blackout Storm! Floodlights flickered out and morale plunged.', 'sponsor');
+      addChat('💎 NightOwl_99', 'Sent $50 Blackout Storm ⛈️ let’s see who cracks first!', true);
+      bumpDrama(25, 2500);
+    }
+
+    function skipDay() {
+      state.day = Math.min(90, state.day + 1);
+      state.hour = 19.0;
+      state.rations = Math.max(0, state.rations - 1);
+      for (const c of aliveCast()) {
+        c.hunger = Math.max(15, c.hunger - 13);
+        c.stamina = Math.min(100, c.stamina + 22);
+      }
+      state.liveRevenue += Math.round(state.viewers * 0.045);
+      addStory(`DAY ${state.day}`, `Day ${state.day} / 90 begins. ${state.rations} ration crates left in the steel locker.`, 'system');
+      setChyron(`DAY ${state.day} / 90 · EVENING BRIEFING`, `${aliveCast().length} contestants survive. ${state.rations} rations remaining — alliances shifting.`, 'DAILY RECAP');
+    }
+
+    // =========================================================================
+    // AUTONOMOUS SIMULATION TICK
+    // =========================================================================
+
+    function runAutonomousTick(dt) {
+      const cast = aliveCast();
+      if (cast.length === 0) return;
+
+      state.hour += dt * 0.28;
+      if (state.hour >= 24) {
+        state.hour -= 24;
+        state.day = Math.min(90, state.day + 1);
+        addStory(`DAY ${state.day}`, `Midnight passed — Day ${state.day} of 90 begins.`, 'system');
+      }
+
+      if (state.stormTimer > 0) {
+        state.stormTimer = Math.max(0, state.stormTimer - dt);
+        if (Math.random() < dt * 0.45) state.lightning = 0.85;
+      }
+      if (state.lightning > 0) state.lightning = Math.max(0, state.lightning - dt * 3.8);
+
+      if (state.droneBeam) {
+        state.droneBeam.timer -= dt;
+        if (state.droneBeam.timer <= 0) state.droneBeam = null;
+      }
+
+      state.liveRevenue += dt * (state.viewers / 1000) * 0.14;
+      state.drama = Math.max(18, state.drama - dt * 1.0);
+      state.viewers = Math.max(7000, Math.round(state.viewers + (Math.random() - 0.48) * 180 + (state.drama - 45) * 4));
+      state.peakViewers = Math.max(state.peakViewers, state.viewers);
+      state.droneAngle += dt * 0.42;
+
+      if (state.phase === 'challenge' && state.challenge) {
+        state.challenge.timer -= dt;
+        if (state.challenge.timer <= 0 && !state.challenge.resolved) {
+          resolveSurvivalChallenge();
+        }
+      }
+
+      if (state.phase === 'confessional' && state.confessional) {
+        state.confessional.timer -= dt;
+        state.confessional.elapsed += dt;
+        if (state.confessional.timer <= 0) {
+          state.confessional = null;
+          state.phase = 'living';
+          if (state.autoDirector) setCamera('wide');
+        }
+      }
+
+      if (state.phase === 'living') {
+        state.nextAutoEventIn -= dt;
+        if (state.nextAutoEventIn <= 0) {
+          state.nextAutoEventIn = 11 + Math.random() * 6;
+          const r = Math.random();
+          if (r < 0.42) triggerConfessional();
+          else if (r < 0.76) startSurvivalChallenge();
+          else runSpontaneousCampDrama();
+        }
+      }
+
+      state.chatAccum += dt;
+      if (state.chatAccum >= 2.2) {
+        state.chatAccum = 0;
+        const handles = ['@stream_sniper', '@ai_tv_fan', '@reality_oracle', '@maya_stan', '@marcus_mvp', '@eden_clipper', '@seed_investor'];
+        const u = handles[Math.floor(Math.random() * handles.length)];
+        const pool = [
+          `Day ${state.day} and the Diary Room confessions are already ruthless 😭`,
+          state.rations <= 2 ? 'ONLY 2 RATIONS LEFT!! someone sponsor a supply crate 📦' : 'Firepit body language looking tense 🔥',
+          state.drama > 65 ? 'DRAMA METER EXPLODING RIGHT NOW 📈' : 'Who wins the 90 days? My money is on Maya or Kai',
+          `${cast[Math.floor(Math.random() * cast.length)].name} is playing 4D chess right now`,
+        ];
+        addChat(u, pool[Math.floor(Math.random() * pool.length)]);
+      }
+
+      for (const c of cast) {
+        c.walkPhase += dt * 5.2;
+        c.hunger = Math.max(5, c.hunger - dt * 0.42);
+        c.stamina = Math.max(10, Math.min(100, c.stamina + (c.moving ? -dt * 0.3 : dt * 0.55)));
+        if (c.bubbleTimer > 0) c.bubbleTimer -= dt;
+
+        const du = c.tu - c.u;
+        const dv = c.tv - c.v;
+        const dist = Math.hypot(du, dv);
+        if (dist > 0.005) {
+          const step = Math.min(dist, dt * 0.14);
+          c.u += (du / dist) * step;
+          c.v += (dv / dist) * step;
+          c.moving = true;
+        } else {
+          c.moving = false;
+        }
+
+        if (state.phase === 'living') {
+          c.actionTimer -= dt;
+          if (c.actionTimer <= 0) {
+            c.actionTimer = 3.2 + Math.random() * 4.2;
+            pickContestantMicroAction(c);
+          }
+        }
+      }
+
+      // Smooth PTZ camera interpolation
+      let targetZoom = 1.0, targetU = 0.5, targetV = 0.5;
+      if (state.cameraMode === 'firepit') {
+        targetZoom = 1.72; targetU = 0.48; targetV = 0.61;
+      } else if (state.cameraMode === 'drone') {
+        const f = getById(state.followId) || cast[0];
+        targetZoom = 1.85;
+        targetU = Math.max(0.28, Math.min(0.72, f.u));
+        targetV = Math.max(0.32, Math.min(0.72, f.v));
+      }
+      state.camZoom += (targetZoom - state.camZoom) * Math.min(1, dt * 4.5);
+      state.camCenterU += (targetU - state.camCenterU) * Math.min(1, dt * 4.5);
+      state.camCenterV += (targetV - state.camCenterV) * Math.min(1, dt * 4.5);
+
+      // Campfire sparks
+      for (const sp of state.sparks) {
+        sp.life -= dt * 0.65;
+        if (sp.life <= 0) {
+          sp.x = 0.505 + (Math.random() - 0.5) * 0.028;
+          sp.y = 0.595 + (Math.random() - 0.5) * 0.014;
+          sp.vx = (Math.random() - 0.5) * 0.015;
+          sp.vy = -(0.04 + Math.random() * 0.055);
+          sp.life = 0.5 + Math.random() * 0.8;
+        } else {
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+        }
+      }
+    }
+
+    function pickContestantMicroAction(c) {
+      if (c.hunger < 48 && state.rations > 0) {
+        c.tu = COMPOUND_ZONES.rations.u + (Math.random() - 0.5) * 0.06;
+        c.tv = COMPOUND_ZONES.rations.v + (Math.random() - 0.5) * 0.05;
+        const sneaky = c.traits.deception > 60 && Math.random() < 0.55;
+        state.rations = Math.max(0, state.rations - 1);
+        c.hunger = Math.min(100, c.hunger + 34);
+        c.bubble = sneaky ? 'Sneaking extra ration 🤫' : 'Grabbing a meal 🍲';
+        c.bubbleTimer = 4.2;
+        if (sneaky) {
+          const witness = aliveCast().find((o) => o.id !== c.id);
+          if (witness) {
+            shiftTrust(witness.id, c.id, -18);
+            addStory('RATION FIGHT', `${witness.name} caught ${c.name} sneaking an extra ration crate!`, 'drama');
+            setChyron('RATION DISPUTE', `${witness.name} caught ${c.name} raiding the steel locker! (${state.rations} crates left)`, 'CAM 02 · FIREPIT PTZ');
+            bumpDrama(16, 1200);
+          }
+        }
+        return;
+      }
+
+      const others = aliveCast().filter((o) => o.id !== c.id);
+      if (others.length > 0 && Math.random() < 0.45) {
+        const partner = others[Math.floor(Math.random() * others.length)];
+        const currentTrust = state.trust[c.id][partner.id] || 0;
+        if (currentTrust > 20) {
+          c.tu = COMPOUND_ZONES.whisperCorner.u + (Math.random() - 0.5) * 0.05;
+          c.tv = COMPOUND_ZONES.whisperCorner.v + (Math.random() - 0.5) * 0.04;
+          partner.tu = c.tu + 0.055;
+          partner.tv = c.tv;
+          shiftTrust(c.id, partner.id, 6);
+          c.bubble = `Whispering w/ ${partner.name} 🤝`;
+          partner.bubble = 'Locking in our vote 🤫';
+          c.bubbleTimer = 3.8;
+          partner.bubbleTimer = 3.8;
+        } else {
+          const fp = COMPOUND_ZONES.firepit[Math.floor(Math.random() * COMPOUND_ZONES.firepit.length)];
+          c.tu = fp.u;
+          c.tv = fp.v;
+          c.bubble = currentTrust < -15 ? `Side-eyeing ${partner.name} 😒` : 'Warming by fire 🔥';
+          c.bubbleTimer = 3.5;
+        }
+        return;
+      }
+
+      const spot = Math.random() < 0.45
+        ? COMPOUND_ZONES.bunks[Math.floor(Math.random() * COMPOUND_ZONES.bunks.length)]
+        : COMPOUND_ZONES.firepit[Math.floor(Math.random() * COMPOUND_ZONES.firepit.length)];
+      c.tu = spot.u + (Math.random() - 0.5) * 0.03;
+      c.tv = spot.v + (Math.random() - 0.5) * 0.03;
+      c.bubble = 'Scanning the compound 👀';
+      c.bubbleTimer = 3.2;
+    }
+
+    function runSpontaneousCampDrama() {
+      const cast = aliveCast();
+      if (cast.length < 2) return;
+      const a = cast[Math.floor(Math.random() * cast.length)];
+      const { rival, ally } = getBestAllyAndRival(a);
+      if (!rival) return;
+
+      if (Math.random() < 0.55) {
+        a.tu = 0.46; a.tv = 0.65;
+        rival.tu = 0.545; rival.tv = 0.65;
+        shiftTrust(a.id, rival.id, -15);
+        a.bubble = `Stop scheming, ${rival.name}! 😠`;
+        rival.bubble = `You're next on the block! 🔥`;
+        a.bubbleTimer = 4.6;
+        rival.bubbleTimer = 4.6;
+        state.followId = a.id;
+        if (state.autoDirector) setCamera('firepit');
+        setChyron('HEATED CONFRONTATION', `${a.name} & ${rival.name} clash by the firepit over who is running the house!`, 'CAM 02 · FIREPIT PTZ');
+        addStory('CONFLICT', `${a.name} confronted ${rival.name} in front of everyone at the firepit.`, 'drama');
+        bumpDrama(20, 2000);
+      } else if (ally) {
+        a.tu = COMPOUND_ZONES.whisperCorner.u; a.tv = COMPOUND_ZONES.whisperCorner.v;
+        ally.tu = COMPOUND_ZONES.whisperCorner.u + 0.06; ally.tv = COMPOUND_ZONES.whisperCorner.v;
+        shiftTrust(a.id, ally.id, 18);
+        a.bubble = `Final 2 pact, ${ally.name}? 🤫`;
+        ally.bubble = `Locked in. Nobody knows. 🤝`;
+        a.bubbleTimer = 4.6;
+        ally.bubbleTimer = 4.6;
+        state.followId = a.id;
+        if (state.autoDirector) setCamera('drone');
+        setChyron('SECRET FINAL-2 ALLIANCE', `${a.name} & ${ally.name} just shook hands on a secret Final-2 pact!`, 'CAM 05 · DRONE TRACK');
+        addStory('ALLIANCE', `${a.name} & ${ally.name} formed a secret Final-2 pact by the north glass wall.`, 'alliance');
+        bumpDrama(14, 1400);
+      }
+      renderTrustGraph();
+    }
+
+    // =========================================================================
+    // PHOTOREALISTIC BROADCAST RENDERER
+    // =========================================================================
+
+    function drawImageCover(img, x, y, w, h, zoom = 1, cx = 0.5, cy = 0.5) {
+      if (!img || !img.complete || !img.naturalWidth) return;
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const baseScale = Math.max(w / iw, h / ih) * zoom;
+      const dw = iw * baseScale;
+      const dh = ih * baseScale;
+      const dx = x + w * 0.5 - cx * dw;
+      const dy = y + h * 0.5 - cy * dh;
+      ctx.drawImage(img, dx, dy, dw, dh);
+      return { dx, dy, dw, dh };
+    }
+
+    function drawLivePortraitToken(c, sx, sy, radius, t, showChoice = null) {
+      const bob = c.moving ? Math.abs(Math.sin(c.walkPhase)) * 5 : Math.sin(t * 2.2 + c.u * 10) * 1.5;
+      const py = sy - radius * 1.18 - bob;
+
+      ctx.save();
+
+      // Ground contact shadow + AR locator beacon ring
+      ctx.fillStyle = 'rgba(0,0,0,0.52)';
+      ctx.beginPath();
+      ctx.ellipse(sx, sy, radius * 0.9, radius * 0.34, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = c.immune ? '#fbbf24' : c.color;
+      ctx.lineWidth = c.immune ? 2.5 : 1.6;
+      ctx.beginPath();
+      ctx.ellipse(sx, sy, radius * 1.15, radius * 0.42, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Pin stem connecting ground beacon to circular broadcast face tracker
+      ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy - 2);
+      ctx.lineTo(sx, py + radius * 0.85);
+      ctx.stroke();
+
+      // Pulsing speaking ring when talking
+      if (c.bubble && c.bubbleTimer > 0) {
+        const pulse = 1 + Math.sin(t * 9) * 0.1;
+        ctx.strokeStyle = c.color + 'aa';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(sx, py, radius * 1.18 * pulse, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Clipped photorealistic face portrait inside circular broadcast frame
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(sx, py, radius, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      const im = IMG[c.id];
+      if (im && im.complete && im.naturalWidth) {
+        // Crop right around the head & shoulders (upper center of 4:3 portrait)
+        const sw = im.naturalWidth * 0.56;
+        const sh = sw;
+        const ox = (im.naturalWidth - sw) * 0.5;
+        const oy = im.naturalHeight * 0.06;
+        ctx.drawImage(im, ox, oy, sw, sh, sx - radius, py - radius, radius * 2, radius * 2);
+      } else {
+        ctx.fillStyle = c.color;
+        ctx.fillRect(sx - radius, py - radius, radius * 2, radius * 2);
+      }
+      ctx.restore();
+
+      // Crisp metallic portrait border (Gold if Immune)
+      ctx.strokeStyle = c.immune ? '#fde047' : '#ffffff';
+      ctx.lineWidth = c.immune ? 3 : 2;
+      ctx.beginPath();
+      ctx.arc(sx, py, radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Name pill below portrait
+      ctx.font = 'bold 11px system-ui, sans-serif';
+      const label = c.immune ? `🛡️ ${c.name}` : c.name;
+      const lw = ctx.measureText(label).width + 12;
+      ctx.fillStyle = 'rgba(9, 13, 22, 0.88)';
+      ctx.beginPath();
+      ctx.roundRect(sx - lw / 2, py + radius + 3, lw, 16, 6);
+      ctx.fill();
+      ctx.fillStyle = c.immune ? '#fde047' : '#f8fafc';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, sx, py + radius + 14.5);
+
+      // Drama / Challenge Reveal badge or speech bubble above portrait
+      const caption = showChoice ? (showChoice === 'STEAL' ? '🗡️ STEAL!' : '🤝 SHARE') : (c.bubbleTimer > 0 ? c.bubble : '');
+      if (caption) {
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        const bw = Math.min(200, ctx.measureText(caption).width + 16);
+        const by = py - radius - 26;
+        ctx.fillStyle = showChoice === 'STEAL'
+          ? 'rgba(220, 38, 38, 0.95)'
+          : showChoice === 'SHARE'
+            ? 'rgba(5, 150, 105, 0.95)'
+            : 'rgba(15, 23, 42, 0.92)';
+        ctx.strokeStyle = showChoice ? '#ffffff' : 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(sx - bw / 2, by, bw, 20, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(caption.slice(0, 28), sx, by + 13.5);
+      }
+
+      ctx.restore();
+    }
+
+    function drawPhotorealConfessional(W, H, t) {
+      const activeId = state.confessional?.id || state.followId || aliveCast()[0]?.id;
+      const c = getById(activeId) || state.contestants[0];
+      const im = IMG[c.id];
+      const talking = Boolean(state.confessional);
+
+      // Subtle cinematic breathing zoom + organic handheld micro-drift so the photoreal portrait feels live
+      const zoom = 1.05 + Math.sin(t * 0.9) * 0.015;
+      const panU = 0.5 + Math.sin(t * 0.55) * 0.008;
+      const panV = 0.45 + Math.cos(t * 0.7) * 0.006;
+
+      drawImageCover(im, 0, 0, W, H, zoom, panU, panV);
+
+      // Subtle cinematic dark vignette & warm broadcast grade
+      const vig = ctx.createRadialGradient(W * 0.5, H * 0.45, W * 0.22, W * 0.5, H * 0.5, W * 0.72);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(0,0,0,0.58)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
+
+      // Floating warm studio dust motes across bokeh lights
+      ctx.fillStyle = 'rgba(254, 215, 170, 0.25)';
+      for (let i = 0; i < 14; i++) {
+        const mx = ((i * 89 + t * 14) % W);
+        const my = ((i * 57 + Math.sin(t + i) * 18) % H);
+        ctx.beginPath();
+        ctx.arc(mx, my, 1.5 + (i % 3) * 0.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Camera broadcast viewfinder brackets
+      ctx.strokeStyle = 'rgba(255,255,255,0.38)';
+      ctx.lineWidth = 2;
+      const m = 18, l = 20;
+      ctx.beginPath();
+      ctx.moveTo(m, m + l); ctx.lineTo(m, m); ctx.lineTo(m + l, m);
+      ctx.moveTo(W - m - l, m); ctx.lineTo(W - m, m); ctx.lineTo(W - m, m + l);
+      ctx.stroke();
+
+      // Live broadcast audio waveform meter on right edge while talking
+      const bx = W - 26, by = H * 0.48;
+      for (let i = 0; i < 7; i++) {
+        const amp = talking ? (8 + Math.abs(Math.sin(t * 14 + i * 1.15)) * 28) : 4;
+        ctx.fillStyle = talking ? (amp > 28 ? '#f59e0b' : '#34d399') : 'rgba(255,255,255,0.28)';
+        ctx.fillRect(bx - i * 6, by + (34 - amp), 4, amp);
+      }
+
+      // Live word-by-word caption highlight bar above lower-third
+      if (state.confessional) {
+        const words = state.confessional.text.split(' ');
+        const progress = Math.min(1, state.confessional.elapsed / 3.8);
+        const shown = words.slice(0, Math.max(3, Math.ceil(words.length * progress))).join(' ');
+        ctx.save();
+        ctx.font = '600 13px system-ui, sans-serif';
+        const maxW = W - 96;
+        // Wrap to max 2 lines cleanly
+        const lines = [];
+        let line = '';
+        for (const w of shown.split(' ')) {
+          const test = line ? `${line} ${w}` : w;
+          if (ctx.measureText(test).width > maxW) {
+            lines.push(line);
+            line = w;
+          } else line = test;
+        }
+        if (line) lines.push(line);
+        const displayLines = lines.slice(-2);
+        const boxH = displayLines.length * 19 + 14;
+        const boxY = H - 76 - boxH;
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.72)';
+        ctx.beginPath();
+        ctx.roundRect(W * 0.5 - maxW * 0.5 - 12, boxY, maxW + 24, boxH, 8);
+        ctx.fill();
+        ctx.fillStyle = '#fef08a';
+        ctx.textAlign = 'center';
+        displayLines.forEach((ln, idx) => {
+          ctx.fillText(`"${ln}${idx === displayLines.length - 1 ? '"' : ''}`, W * 0.5, boxY + 20 + idx * 19);
+        });
+        ctx.restore();
+      }
+    }
+
+    function renderStage(nowMs) {
+      const t = nowMs * 0.001;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+
+      if (state.cameraMode === 'confessional') {
+        drawPhotorealConfessional(W, H, t);
+        ctx.restore();
+        return;
+      }
+
+      if (state.cameraMode === 'arena') {
+        // CAM 3: Photorealistic Challenge Arena Set
+        const zoom = 1.03 + Math.sin(t * 0.5) * 0.01;
+        const mapped = drawImageCover(IMG.arena, 0, 0, W, H, zoom, 0.5, 0.5);
+        if (mapped) {
+          // Pulsing golden glow on central immunity pedestal during active challenge
+          if (state.phase === 'challenge') {
+            const px = mapped.dx + 0.51 * mapped.dw;
+            const py = mapped.dy + 0.44 * mapped.dh;
+            const g = ctx.createRadialGradient(px, py, 4, px, py, 95);
+            g.addColorStop(0, `rgba(251, 191, 36, ${0.32 + Math.sin(t * 6) * 0.14})`);
+            g.addColorStop(1, 'transparent');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(px, py, 95, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Contestants competing on the glowing Arena tiles
+          const cast = aliveCast().sort((a, b) => a.av - b.av);
+          for (const c of cast) {
+            const sx = mapped.dx + c.au * mapped.dw;
+            const sy = mapped.dy + c.av * mapped.dh;
+            const choice = state.challenge?.resolved ? state.challenge.choices[c.id] : null;
+            drawLivePortraitToken(c, sx, sy, Math.max(17, W * 0.025), t, choice);
+          }
+        }
+        ctx.restore();
+        return;
+      }
+
+      // CAM 1 (Wide), CAM 2 (Firepit PTZ), CAM 5 (Drone Track) on Photorealistic Compound Eden Set
+      const mapped = drawImageCover(IMG.compound, 0, 0, W, H, state.camZoom, state.camCenterU, state.camCenterV);
+      if (mapped) {
+        const toScreen = (u, v) => ({
+          x: mapped.dx + u * mapped.dw,
+          y: mapped.dy + v * mapped.dh,
+        });
+
+        // Subtle storm / blackout dimming + lightning flash
+        if (state.stormTimer > 0) {
+          ctx.fillStyle = 'rgba(4, 10, 26, 0.42)';
+          ctx.fillRect(0, 0, W, H);
+          if (state.lightning > 0.05) {
+            ctx.fillStyle = `rgba(224, 242, 254, ${state.lightning * 0.35})`;
+            ctx.fillRect(0, 0, W, H);
+          }
+        }
+
+        // Animated warm flicker glow & rising embers over the real stone firepit
+        const fp = toScreen(0.505, 0.595);
+        const fireR = 56 * state.camZoom;
+        const fg = ctx.createRadialGradient(fp.x, fp.y, 4, fp.x, fp.y, fireR);
+        fg.addColorStop(0, `rgba(251, 146, 60, ${0.34 + Math.sin(t * 14) * 0.08})`);
+        fg.addColorStop(1, 'transparent');
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.arc(fp.x, fp.y, fireR, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (const sp of state.sparks) {
+          const p = toScreen(sp.x, sp.y);
+          ctx.fillStyle = `rgba(253, 224, 71, ${Math.min(1, sp.life)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 1.8 * state.camZoom, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Subtle live AR zone labels (Rations & Diary Room status)
+        const rat = toScreen(0.215, 0.56);
+        ctx.font = 'bold 10px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(0,0,0,0.68)';
+        ctx.beginPath();
+        ctx.roundRect(rat.x - 42, rat.y - 10, 84, 16, 4);
+        ctx.fill();
+        ctx.fillStyle = state.rations <= 2 ? '#fca5a5' : '#6ee7b7';
+        ctx.fillText(`RATIONS: ${state.rations}`, rat.x, rat.y + 1.5);
+
+        // Depth-sorted photorealistic contestants moving across the compound
+        const cast = aliveCast().sort((a, b) => a.v - b.v);
+        for (const c of cast) {
+          const p = toScreen(c.u, c.v);
+          const depthScale = 0.78 + c.v * 0.48;
+          const r = Math.max(14, W * 0.02 * depthScale * Math.min(1.25, state.camZoom * 0.72 + 0.28));
+          drawLivePortraitToken(c, p.x, p.y, r, t);
+        }
+
+        // Hovering WATCHER-01 Broadcast Drone + Volumetric Tractor Beam
+        const du = 0.5 + Math.cos(state.droneAngle) * 0.28;
+        const dv = 0.24 + Math.sin(state.droneAngle * 2.1) * 0.05;
+        const dp = toScreen(du, dv);
+        if (state.droneBeam) {
+          const tp = toScreen(state.droneBeam.u, state.droneBeam.v);
+          ctx.save();
+          ctx.fillStyle = state.droneBeam.color + '44';
+          ctx.beginPath();
+          ctx.moveTo(dp.x - 5, dp.y + 5);
+          ctx.lineTo(dp.x + 5, dp.y + 5);
+          ctx.lineTo(tp.x + 30, tp.y);
+          ctx.lineTo(tp.x - 30, tp.y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect(dp.x - 14, dp.y - 8, 28, 16, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = state.droneBeam ? state.droneBeam.color : '#22d3ee';
+        ctx.beginPath();
+        ctx.arc(dp.x, dp.y, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Drone tracking reticle in CAM 5
+        if (state.cameraMode === 'drone') {
+          const f = getById(state.followId);
+          if (f && f.alive) {
+            const fp2 = toScreen(f.u, f.v - 0.04);
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([5, 4]);
+            ctx.beginPath();
+            ctx.arc(fp2.x, fp2.y, 44, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+        }
+
+        // Rain overlay during Blackout Storm
+        if (state.stormTimer > 0) {
+          ctx.strokeStyle = 'rgba(186, 230, 253, 0.45)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          for (let i = 0; i < 80; i++) {
+            const rx = ((i * 73 + t * 260) % (W + 40)) - 20;
+            const ry = ((i * 97 + t * 540) % (H + 40)) - 20;
+            ctx.moveTo(rx, ry);
+            ctx.lineTo(rx - 8, ry + 20);
+          }
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // UI RENDERING & CONTROLS
+    // =========================================================================
+
+    function setCamera(mode) {
+      state.cameraMode = mode;
+      document.querySelectorAll('.cam-btn').forEach((b) => {
+        b.dataset.active = b.dataset.cam === mode ? 'true' : 'false';
+      });
+      const labels = {
+        wide: 'CAM 01 · COMPOUND WIDE',
+        firepit: 'CAM 02 · FIREPIT PTZ',
+        arena: 'CAM 03 · CHALLENGE ARENA',
+        confessional: 'CAM 04 · DIARY ROOM (LIVE)',
+        drone: `CAM 05 · DRONE TRACK (${(getById(state.followId)?.name || 'CAST').toUpperCase()})`,
+      };
+      document.getElementById('camBadge').innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500 rec-dot"></span> ${labels[mode] || labels.wide}`;
+    }
+
+    function renderRoster() {
+      const box = document.getElementById('rosterGrid');
+      box.innerHTML = state.contestants
+        .map((c) => {
+          const deadClass = c.alive ? '' : 'opacity-45 grayscale';
+          const selected = state.followId === c.id && c.alive ? 'border-[var(--primary)]' : 'border-[var(--border)]';
+          return `<div class="p-2 rounded-lg border ${selected} bg-[var(--content)] ${deadClass} space-y-1.5">
+            <div class="flex items-center gap-2 text-xs">
+              <img src="${ASSETS[c.id] || ''}" alt="${c.name}" class="w-10 h-10 rounded-full object-cover object-top border-2 shrink-0" style="border-color:${c.immune ? '#fbbf24' : c.color}" />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1">
+                  <strong class="truncate">${c.name}</strong>
+                  <span class="font-mono shrink-0">${!c.alive ? 'OUT' : c.immune ? '🛡️' : ''}</span>
+                </div>
+                <div class="text-[var(--muted-foreground)] truncate">${c.role}</div>
+              </div>
+            </div>
+            ${c.alive ? `
+            <div class="grid grid-cols-3 gap-1 text-[11px] font-mono text-[var(--muted-foreground)]">
+              <span>🍖${Math.round(c.hunger)}</span>
+              <span>⚡${Math.round(c.stamina)}</span>
+              <span>🙂${Math.round(c.morale)}</span>
+            </div>
+            <div class="flex gap-1">
+              <button data-follow="${c.id}" class="flex-1 px-1.5 py-0.5 text-xs rounded border border-[var(--border)] bg-[var(--card)] hover:opacity-90 cursor-pointer">Track</button>
+              <button data-diary="${c.id}" class="flex-1 px-1.5 py-0.5 text-xs rounded border border-[var(--border)] bg-[var(--card)] hover:opacity-90 cursor-pointer">🎙️ Diary</button>
+            </div>` : `<div class="text-xs text-[var(--muted-foreground)]">Evicted from Eden</div>`}
+          </div>`;
+        })
+        .join('');
+
+      box.querySelectorAll('button[data-follow]').forEach((b) => {
+        b.onclick = () => {
+          state.followId = b.dataset.follow;
+          setCamera('drone');
+          renderRoster();
+        };
+      });
+      box.querySelectorAll('button[data-diary]').forEach((b) => {
+        b.onclick = () => triggerConfessional(b.dataset.diary);
+      });
+    }
+
+    function renderStoryLog() {
+      const box = document.getElementById('storyLog');
+      const colors = {
+        drama: 'text-red-500',
+        alliance: 'text-emerald-500',
+        game: 'text-amber-500',
+        confessional: 'text-purple-400',
+        sponsor: 'text-cyan-400',
+        system: 'text-[var(--muted-foreground)]',
+      };
+      box.innerHTML = state.storyLog
+        .map((s) => `<div class="border-b border-[var(--border)] pb-1.5 last:border-0">
+          <div class="flex justify-between gap-2">
+            <span class="font-mono font-bold ${colors[s.kind] || ''}">${s.tag}</span>
+            <span class="font-mono text-[var(--muted-foreground)]">${s.time}</span>
+          </div>
+          <div class="mt-0.5 leading-snug">${s.text}</div>
+        </div>`)
+        .join('');
+    }
+
+    function renderChatLog() {
+      const box = document.getElementById('chatLog');
+      box.innerHTML = state.chatLog
+        .map((m) => `<div class="${m.isPaid ? 'px-2 py-1 rounded bg-emerald-500/15 border border-emerald-500/35' : ''}">
+          <strong class="${m.isPaid ? 'text-emerald-400' : 'text-[var(--primary)]'}">${m.user}:</strong> ${m.text}
+        </div>`)
+        .join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderTrustGraph() {
+      const svg = document.getElementById('trustSvg');
+      const cast = aliveCast();
+      const cx = 170, cy = 132, rad = 90;
+      const pos = {};
+      cast.forEach((c, i) => {
+        const a = (i / cast.length) * Math.PI * 2 - Math.PI / 2;
+        pos[c.id] = { x: cx + Math.cos(a) * rad, y: cy + Math.sin(a) * rad };
+      });
+
+      let defs = '<defs>';
+      for (const c of cast) {
+        const p = pos[c.id];
+        defs += `<clipPath id="clip_${c.id}"><circle cx="${p.x}" cy="${p.y}" r="21" /></clipPath>`;
+      }
+      defs += '</defs>';
+
+      let edges = '';
+      const pairs = [];
+      for (let i = 0; i < cast.length; i++) {
+        for (let j = i + 1; j < cast.length; j++) {
+          const a = cast[i], b = cast[j];
+          const val = state.trust[a.id][b.id] || 0;
+          pairs.push({ a, b, val });
+          if (Math.abs(val) >= 14) {
+            const col = val > 0 ? '#10b981' : '#ef4444';
+            const w = Math.min(4.5, 1.2 + Math.abs(val) / 26);
+            edges += `<line x1="${pos[a.id].x}" y1="${pos[a.id].y}" x2="${pos[b.id].x}" y2="${pos[b.id].y}" stroke="${col}" stroke-width="${w}" stroke-opacity="0.78" />`;
+          }
+        }
+      }
+
+      let nodes = '';
+      for (const c of cast) {
+        const p = pos[c.id];
+        nodes += `<g>
+          <image href="${ASSETS[c.id] || ''}" x="${p.x - 24}" y="${p.y - 22}" width="48" height="48" preserveAspectRatio="xMidYMin slice" clip-path="url(#clip_${c.id})" />
+          <circle cx="${p.x}" cy="${p.y}" r="21" fill="none" stroke="${c.immune ? '#fbbf24' : c.color}" stroke-width="${c.immune ? 3.5 : 2.5}" />
+          <rect x="${p.x - 24}" y="${p.y + 18}" width="48" height="15" rx="4" fill="rgba(15,23,42,0.9)" />
+          <text x="${p.x}" y="${p.y + 29}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">${c.name}</text>
+        </g>`;
+      }
+      svg.innerHTML = defs + edges + nodes;
+
+      pairs.sort((x, y) => Math.abs(y.val) - Math.abs(x.val));
+      document.getElementById('allianceSummary').innerHTML = pairs
+        .slice(0, 6)
+        .map(({ a, b, val }) => {
+          const isAlly = val >= 0;
+          return `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <span><strong>${a.name}</strong> &amp; <strong>${b.name}</strong></span>
+            <span class="font-mono font-bold ${isAlly ? 'text-emerald-500' : 'text-red-500'}">${isAlly ? 'ALLY +' : 'RIVAL '}${val}</span>
+          </div>`;
+        })
+        .join('');
+    }
+
+    function updateUnitEconomics() {
+      const avgViewers = Number(document.getElementById('slViewers').value);
+      const dropRate = Number(document.getElementById('slDrops').value);
+      const tier = document.getElementById('selTier').value;
+
+      document.getElementById('lblViewers').textContent = avgViewers.toLocaleString();
+      document.getElementById('lblDrops').textContent = `$${dropRate} / hr`;
+      document.getElementById('lblTier').textContent =
+        tier === 'webgl' ? 'WebGL 3D' : tier === 'ue5' ? 'UE5 MetaHuman' : 'Hybrid Neural';
+
+      const hours = 90 * 24;
+      const adRev = (avgViewers / 1000) * 3.5 * hours * 0.45;
+      const dropRev = (avgViewers / 1000) * dropRate * hours * 0.35;
+      const subRev = avgViewers * 0.09 * 4.99 * 3;
+      const totalRev = Math.round(adRev + dropRev + subRev);
+
+      const gpuInfra = tier === 'webgl' ? 4200 : tier === 'ue5' ? 14500 : 22000;
+      const llmAndTts = 6800 + Math.round((avgViewers / 10000) * 1400);
+      const ops = 6000;
+      const totalCost = gpuInfra + llmAndTts + ops;
+      const margin = Math.max(0, ((totalRev - totalCost) / Math.max(1, totalRev)) * 100);
+
+      document.getElementById('outRev').textContent = `$${totalRev.toLocaleString()}`;
+      document.getElementById('outCost').textContent = `$${totalCost.toLocaleString()}`;
+      document.getElementById('outMargin').textContent = `${margin.toFixed(1)}%`;
+    }
+
+    function syncHeaderAndHud(nowMs) {
+      document.getElementById('hdrDay').textContent = `DAY ${String(state.day).padStart(2, '0')} / 90 · ${formatClock()}`;
+      document.getElementById('hdrSurvivors').textContent = `${aliveCast().length} / 6 ALIVE`;
+      document.getElementById('hdrViewers').textContent = `👁 ${state.viewers.toLocaleString()}`;
+      document.getElementById('hdrRevenue').textContent = `$${Math.round(state.liveRevenue).toLocaleString()}`;
+      document.getElementById('chatViewers').textContent = `${(state.viewers / 1000).toFixed(1)}k live`;
+      document.getElementById('kpiRev').textContent = `$${Math.round(state.liveRevenue).toLocaleString()}`;
+      document.getElementById('kpiPeak').textContent = state.peakViewers.toLocaleString();
+
+      const frames = String(Math.floor((nowMs / 33) % 30)).padStart(2, '0');
+      const sec = String(Math.floor((nowMs / 1000) % 60)).padStart(2, '0');
+      const hh = String(Math.floor(state.hour) % 24).padStart(2, '0');
+      document.getElementById('smpteClock').textContent = `TC ${String(state.day).padStart(2, '0')}:${hh}:${sec}:${frames}`;
+
+      document.getElementById('dramaVal').textContent = `${Math.round(state.drama)}%`;
+      const bar = document.getElementById('dramaBar');
+      bar.style.width = `${Math.round(state.drama)}%`;
+      bar.style.background = state.drama > 72 ? '#ef4444' : state.drama > 48 ? '#f59e0b' : '#22d3ee';
+
+      document.getElementById('phaseBadge').textContent =
+        state.phase === 'challenge'
+          ? '🏆 SURVIVAL GAME'
+          : state.phase === 'confessional'
+            ? '🎙️ DIARY ROOM LIVE'
+            : state.phase === 'vote'
+              ? '🗳️ TRIBAL COUNCIL'
+              : 'CAMP SURVIVAL';
+
+      document.getElementById('weatherBadge').textContent =
+        `${state.stormTimer > 0 ? '⛈️ BLACKOUT STORM' : '🌙 DUSK'} · ${state.rations} RATIONS`;
+
+      document.getElementById('chyronTag').textContent = state.chyronTag;
+      document.getElementById('chyronSub').textContent = state.chyronSub;
+      document.getElementById('chyronText').textContent = state.chyronText;
+    }
+
+    // Bind controls
+    document.querySelectorAll('.cam-btn').forEach((btn) => {
+      btn.onclick = () => {
+        state.autoDirector = false;
+        document.getElementById('chkAutoDir').checked = false;
+        setCamera(btn.dataset.cam);
+      };
+    });
+    document.getElementById('chkAutoDir').onchange = (e) => { state.autoDirector = e.target.checked; };
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.onclick = () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach((b) => (b.dataset.active = b.dataset.tab === target ? 'true' : 'false'));
+        document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('hidden', p.id !== `tab-${target}`));
+        if (target === 'alliances') renderTrustGraph();
+      };
+    });
+
+    document.getElementById('btnPause').onclick = (e) => {
+      state.paused = !state.paused;
+      e.target.textContent = state.paused ? 'Resume' : 'Pause';
+    };
+    const speeds = [1, 2, 4];
+    let speedIdx = 0;
+    document.getElementById('btnSpeed').onclick = (e) => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      state.speed = speeds[speedIdx];
+      e.target.textContent = `${state.speed}×`;
+    };
+    document.getElementById('btnVoice').onclick = (e) => {
+      state.voiceEnabled = !state.voiceEnabled;
+      e.target.textContent = state.voiceEnabled ? '🔊 Voice' : '🔇 Voice';
+    };
+
+    document.getElementById('actChallenge').onclick = startSurvivalChallenge;
+    document.getElementById('actConfessional').onclick = () => triggerConfessional();
+    document.getElementById('actVote').onclick = openEliminationVote;
+    document.getElementById('actSupply').onclick = triggerSponsoredDrop;
+    document.getElementById('actLeak').onclick = triggerLeakSecret;
+    document.getElementById('actStorm').onclick = triggerBlackoutStorm;
+    document.getElementById('actSkipDay').onclick = skipDay;
+    document.getElementById('btnCancelVote').onclick = () => {
+      state.voteOpen = false;
+      state.phase = 'living';
+      document.getElementById('votePanel').classList.add('hidden');
+    };
+
+    document.getElementById('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const txt = input.value.trim();
+      if (!txt) return;
+      input.value = '';
+      addChat('You (Investor)', txt, true);
+      const low = txt.toLowerCase();
+      if (low.includes('food') || low.includes('drop') || low.includes('ration')) triggerSponsoredDrop();
+      else if (low.includes('storm') || low.includes('rain') || low.includes('blackout')) triggerBlackoutStorm();
+      else if (low.includes('leak') || low.includes('expose') || low.includes('secret')) triggerLeakSecret();
+      else if (low.includes('game') || low.includes('challenge')) startSurvivalChallenge();
+      else if (low.includes('vote') || low.includes('evict')) openEliminationVote();
+      else if (low.includes('diary') || low.includes('confess')) triggerConfessional();
+      else {
+        const hit = aliveCast().find((c) => low.includes(c.name.toLowerCase()));
+        if (hit) triggerConfessional(hit.id);
+      }
+    });
+
+    ['slViewers', 'slDrops', 'selTier'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateUnitEconomics);
+    });
+
+    const reelModal = document.getElementById("reelModal");
+    const reelVideo = document.getElementById("reelVideo");
+    document.getElementById("btnWatchReel").onclick = () => {
+      reelModal.classList.remove("hidden");
+      reelVideo.currentTime = 0;
+      reelVideo.play().catch(() => {});
+    };
+    const closeReel = () => {
+      reelVideo.pause();
+      reelModal.classList.add("hidden");
+    };
+    document.getElementById("btnCloseReel").onclick = closeReel;
+    reelModal.addEventListener("click", (e) => { if (e.target === reelModal) closeReel(); });
+
+    // Boot
+    initSim();
+    renderRoster();
+    renderTrustGraph();
+    updateUnitEconomics();
+    syncHeaderAndHud(performance.now());
+
+    let lastTime = performance.now();
+    let hudTimer = 0;
+
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (!state.paused) {
+        runAutonomousTick(dt * state.speed);
+      }
+      renderStage(now);
+
+      hudTimer += dt;
+      if (hudTimer >= 0.2) {
+        hudTimer = 0;
+        syncHeaderAndHud(now);
+        renderRoster();
+      }
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('themechange', () => renderStage(performance.now()));
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

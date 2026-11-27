@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Truman-Sim 3D (Three.js)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #141824; color: #f1f5f9; overflow: hidden; }
+    #app { display: grid; grid-template-columns: 1fr 370px; height: 100vh; }
+    #viewport { position: relative; width: 100%; height: 100%; }
+    #bubble {
+      position: absolute; pointer-events: none; padding: 5px 10px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 12px; font-weight: 600; white-space: nowrap; max-width: 280px; overflow: hidden; text-overflow: ellipsis;
+      transform: translate(-50%, -100%);
+    }
+    #hudBadges { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; pointer-events: none; }
+    .badge { padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: rgba(15,23,42,0.88); border: 1px solid rgba(255,255,255,0.14); }
+    .badge.live { background: #dc2626; border-color: #f87171; }
+    .badge.call { background: #059669; border-color: #34d399; }
+    .badge.warn { background: #d97706; border-color: #fbbf24; }
+    .badge.ai { background: #6d28d9; border-color: #a78bfa; }
+    #panel {
+      background: #1b2131; border-left: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 12px;
+    }
+    .card { background: #131826; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .card.phone-active { border-color: rgba(52, 211, 153, 0.65); box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.25); }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .bar-bg { height: 6px; background: #263047; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; }
+    button { background: #252f46; color: #f1f5f9; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 6px; padding: 4px 8px; font-size: 12px; cursor: pointer; }
+    button:hover { background: #33415f; }
+    button.active { background: #6366f1; border-color: #818cf8; font-weight: 600; }
+    button.green { background: #059669; border-color: #34d399; font-weight: 600; }
+    button.green:hover { background: #047857; }
+    button.danger { background: #b91c1c; border-color: #f87171; font-weight: 600; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    input[type="text"], input[type="password"], select {
+      flex: 1; background: #0f1420; color: #f1f5f9; border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 6px; padding: 5px 8px; font-size: 12px; min-width: 0;
+    }
+    input[type="range"] { width: 100%; accent-color: #6366f1; }
+    .muted { color: #94a3b8; }
+    .mono { font-family: ui-monospace, SFMono-Regular, monospace; }
+    .pill { font-size: 10px; padding: 2px 6px; border-radius: 999px; background: #252f46; color: #cbd5e1; }
+    .pill.live { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(52,211,153,0.4); }
+    .pill.mock { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(251,191,36,0.35); }
+    #chatBox, #phoneTranscript, #robotLogBox {
+      overflow-y: auto; background: #0f1420; border-radius: 6px; padding: 6px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    #chatBox { height: 120px; }
+    #phoneTranscript { height: 125px; }
+    #robotLogBox { max-height: 96px; font-size: 11px; }
+    #feedBox { max-height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .post { background: #0f1420; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 6px 8px; }
+    details summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="viewport">
+      <div id="hudBadges"></div>
+      <div id="bubble">Waking up</div>
+    </div>
+    <aside id="panel">
+      <div class="card">
+        <div class="row">
+          <strong id="nameLabel">Alex</strong>
+          <span id="clockLabel" class="mono">Day 1 · 08:00 AM</span>
+        </div>
+        <div id="statusLabel" class="muted">Starting the day...</div>
+        <div class="row">
+          <button id="playBtn">Pause</button>
+          <div style="display:flex;gap:4px;">
+            <button data-speed="0.25" class="speed-btn">0.25×</button>
+            <button data-speed="1" class="speed-btn active">1s=1h</button>
+            <button data-speed="2" class="speed-btn">2×</button>
+          </div>
+          <button id="randomBtn">🎲 New</button>
+        </div>
+      </div>
+
+      <div class="card" id="phoneCard">
+        <div class="row">
+          <strong>📞 Phone Line</strong>
+          <div style="display:flex;gap:4px;align-items:center;">
+            <button id="btnVoice" title="Read phone lines aloud">🔇 Voice</button>
+            <button id="btnCallLive" class="green">Call Alex</button>
+            <button id="btnHangUp" class="danger" style="display:none;">Hang Up</button>
+          </div>
+        </div>
+        <div id="phoneStatus" class="muted">Idle — click "Call Alex" to talk live, or wait for incoming AI calls.</div>
+        <div id="phoneTranscript"></div>
+        <form id="phoneForm" class="row">
+          <input id="phoneInput" type="text" placeholder="Say something over the phone (e.g. wash those dishes!)..." />
+          <button type="submit" class="green" id="phoneSendBtn">Talk</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <strong>🤖 Watcher Robot (GM)</strong>
+          <span id="robotBoredLabel" class="mono">22%</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;">
+          <button id="btnWatcherAI" class="active">🧠 AI Decide</button>
+          <button id="btnAutoAI" class="active">Auto AI: ON</button>
+          <button id="btnSpawn">🎁 Item</button>
+          <button id="btnCall">📞 AI Call</button>
+          <button id="btnWifi">📡 Wi-Fi</button>
+          <button id="btnStorm">⛈️ Storm</button>
+        </div>
+        <div id="robotLogBox"></div>
+      </div>
+
+      <div class="card">
+        <details id="llmDetails">
+          <summary>
+            <span>🧠 LLM Backend (Watcher &amp; Phone)</span>
+            <span id="llmStatusPill" class="pill mock">Checking...</span>
+          </summary>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+            <div class="row">
+              <span class="muted">Provider</span>
+              <select id="llmProvider">
+                <option value="auto">Auto (server .env)</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="openai">OpenAI</option>
+                <option value="anthropic">Anthropic Claude</option>
+                <option value="ollama">Ollama / Local OpenAI API</option>
+                <option value="mock">Local Mock (No API)</option>
+              </select>
+            </div>
+            <div class="row">
+              <span class="muted">Model</span>
+              <input id="llmModel" type="text" placeholder="Default (e.g. gemini-2.5-flash, llama3.2)" />
+            </div>
+            <div class="row">
+              <span class="muted">Base URL</span>
+              <input id="llmBaseUrl" type="text" placeholder="Optional (e.g. http://localhost:11434/v1)" />
+            </div>
+            <div class="row">
+              <span class="muted">API Key</span>
+              <input id="llmApiKey" type="password" placeholder="Optional override (kept in memory only)" />
+            </div>
+            <div class="muted" style="font-size:11px;">
+              Tip: Run <span class="mono">npm run dev:all</span> and put keys in <span class="mono">.env</span> so keys stay server-side.
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <strong>📺 LiveTube Chat</strong>
+        <div id="chatBox"></div>
+        <form id="chatForm" class="row">
+          <input id="chatInput" type="text" placeholder="Type: cook, dishes, guitar, call..." />
+          <button type="submit" class="active">Send</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="row"><strong>📱 SimFeed</strong><span id="followerLabel" class="mono muted">👥 124</span></div>
+        <div id="feedBox"></div>
+      </div>
+
+      <div class="card" id="needsBox"></div>
+
+      <div class="card">
+        <strong>Personality &amp; Chaos</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;">
+          <button data-preset="streamer" class="preset-btn">🎥 Streamer</button>
+          <button data-preset="couch" class="preset-btn">🛋️ Couch</button>
+          <button data-preset="chef" class="preset-btn">👨‍🍳 Chef</button>
+          <button data-preset="hustler" class="preset-btn">🧑‍💻 Hustler</button>
+        </div>
+        <div id="slidersBox" style="display:flex;flex-direction:column;gap:5px;"></div>
+      </div>
+    </aside>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

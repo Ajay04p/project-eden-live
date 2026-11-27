@@ -1,0 +1,25 @@
+{
+  "name": "human-sim",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "node server/llm-server.mjs",
+    "dev:all": "bash -c 'trap \"kill 0\" EXIT; node server/llm-server.mjs & vite'",
+    "ue5:bridge": "node server/eden-ue5-bridge.mjs",
+    "ue5:mock": "node server/mock-ue5-client.mjs",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.170.0",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "@types/ws": "^8.18.2",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0"
+  }
+}
