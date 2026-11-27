@@ -53,6 +53,7 @@
         <span id="hdrViewers" class="font-mono font-semibold px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">👁 18,420</span>
         <span id="hdrRevenue" class="font-mono font-semibold px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--success)]">$1,840</span>
         <button id="btnWatchReel" class="px-2.5 py-1 rounded-lg bg-red-600 text-white hover:bg-red-500 font-semibold cursor-pointer">🎬 90-Day Reel</button>
+        <button id="btnOpenUe5" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 font-semibold cursor-pointer">🎮 UE5 Bridge</button>
         <button id="btnPause" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-90 font-semibold cursor-pointer">Pause</button>
         <button id="btnSpeed" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-90 font-mono font-semibold cursor-pointer">1×</button>
         <button id="btnVoice" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-90 font-semibold cursor-pointer" title="Read live confessional monologues aloud">🔇 Voice</button>
@@ -161,9 +162,10 @@
       <!-- Right: 3-Tab Broadcast Control & Investor ROI Deck -->
       <aside class="lg:col-span-5 xl:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden min-w-0">
         <div class="p-2 border-b border-[var(--border)] flex gap-1 overflow-x-auto whitespace-nowrap text-xs">
-          <button data-tab="feed" class="tab-btn flex-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer" data-active="true">📺 Live Feed</button>
-          <button data-tab="alliances" class="tab-btn flex-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer">🕸️ Alliances</button>
-          <button data-tab="investors" class="tab-btn flex-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer">📊 Investor ROI</button>
+          <button data-tab="feed" class="tab-btn flex-1 px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer" data-active="true">📺 Feed</button>
+          <button data-tab="alliances" class="tab-btn flex-1 px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer">🕸️ Trust</button>
+          <button data-tab="ue5" class="tab-btn flex-1 px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer">🎮 UE5 Bridge</button>
+          <button data-tab="investors" class="tab-btn flex-1 px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer">📊 ROI</button>
         </div>
 
         <!-- TAB 1: LIVE BROADCAST FEED & AUDIENCE CHAT -->
@@ -273,6 +275,48 @@
               <li><strong class="text-[var(--foreground)]">Diary Room Close-Ups:</strong> Real-time Audio2Face / neural talking-head video + cloned voices for lifelike confessionals.</li>
               <li><strong class="text-[var(--foreground)]">Zero-Script 90-Day Arc:</strong> Scarce rations, alliances, challenges &amp; live audience paid twists run 24/7 on YouTube/Twitch.</li>
             </ul>
+          </div>
+        </div>
+
+        <!-- TAB 4: LIVE UE5 METAHUMAN WEBSOCKET BRIDGE CONSOLE -->
+        <div id="tab-ue5" class="tab-pane hidden p-3 space-y-3 text-xs">
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-xs">UNREAL ENGINE 5.5 METAHUMAN LINK</strong>
+              <span id="ue5StatusBadge" class="font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">UE5.5 SIM · 60 FPS</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 font-mono text-[11px] text-[var(--muted-foreground)]">
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1">Map: <span class="text-[var(--foreground)]">CompoundEden</span></div>
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1">Cast: <span class="text-[var(--foreground)]">6 MetaHumans</span></div>
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1">LipSync: <span class="text-emerald-400">Audio2Face</span></div>
+            </div>
+            <form id="ue5WsForm" class="flex gap-1.5">
+              <input id="ue5WsUrl" type="text" value="ws://localhost:8788/monitor" placeholder="Optional live bridge ws://..." class="flex-1 min-w-0 px-2 py-1 text-xs font-mono rounded bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+              <button type="submit" id="ue5ConnectBtn" class="px-2.5 py-1 rounded bg-[var(--primary)] text-white font-semibold cursor-pointer">Connect WS</button>
+            </form>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold">LIVE BIDIRECTIONAL PROTOCOL STREAM</span>
+              <span id="ue5PktCount" class="font-mono text-[var(--muted-foreground)]">0 packets</span>
+            </div>
+            <div id="ue5Log" class="h-[190px] overflow-y-auto bg-[#080c16] border border-[var(--border)] rounded-lg p-2 space-y-1 font-mono text-[11px]"></div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="font-bold">LATEST UE5 JSON COMMAND PAYLOAD</div>
+            <pre id="ue5JsonPreview" class="h-[115px] overflow-auto bg-[#080c16] border border-[var(--border)] rounded-lg p-2 font-mono text-[11px] text-cyan-300 m-0"></pre>
+          </div>
+
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5 space-y-1">
+            <div class="font-bold">DROP-IN UE5.5 C++ SOURCE ON GITHUB</div>
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
+              <a href="https://github.com/Ajay04p/project-eden-live/blob/main/ue5/Source/ProjectEden/EdenDirectorSubsystem.cpp" target="_blank" class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)] text-indigo-400 hover:underline font-mono">EdenDirectorSubsystem.cpp</a>
+              <a href="https://github.com/Ajay04p/project-eden-live/blob/main/ue5/Source/ProjectEden/EdenMetaHumanController.cpp" target="_blank" class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)] text-indigo-400 hover:underline font-mono">EdenMetaHumanController.cpp</a>
+              <a href="https://github.com/Ajay04p/project-eden-live/blob/main/ue5/Source/ProjectEden/EdenBroadcastDirector.cpp" target="_blank" class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)] text-indigo-400 hover:underline font-mono">EdenBroadcastDirector.cpp</a>
+              <a href="https://github.com/Ajay04p/project-eden-live/blob/main/ue5/README.md" target="_blank" class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)] text-emerald-400 hover:underline font-mono">ue5/README.md</a>
+            </div>
           </div>
         </div>
       </aside>
@@ -1763,6 +1807,196 @@
 
     ['slViewers', 'slDrops', 'selTier'].forEach((id) => {
       document.getElementById(id).addEventListener('input', updateUnitEconomics);
+    });
+
+    // =========================================================================
+    // LIVE UE5 METAHUMAN WEBSOCKET BRIDGE CONSOLE (BUILT-IN + OPTIONAL LIVE WS)
+    // =========================================================================
+    const ue5State = {
+      packets: [],
+      totalCount: 0,
+      ws: null,
+      liveConnected: false,
+      uttSeq: 0,
+    };
+
+    function logUe5Packet(direction, payload) {
+      ue5State.totalCount += 1;
+      const summary =
+        payload.type === 'agent.speak'
+          ? `${payload.contestantId} (${payload.visemesCount} Audio2Face visemes): "${String(payload.text || '').slice(0, 52)}"`
+          : payload.type === 'agent.move'
+            ? `${payload.contestantId} -> ${payload.targetZone} (${payload.location.x}, ${payload.location.y} cm)`
+            : payload.type === 'camera.cut'
+              ? `${payload.cameraId} (${payload.focalLengthMm}mm, blend ${payload.blendTimeSec}s)`
+              : payload.type === 'world.event'
+                ? `${payload.eventType}: ${payload.label}`
+                : payload.type === 'ue5.hello'
+                  ? `${payload.engineVersion} · ${payload.mapName} · ${payload.metahumansLoaded.length} MetaHumans`
+                  : payload.type === 'agent.arrived'
+                    ? `${payload.contestantId} arrived @ ${payload.zone}`
+                    : payload.type === 'speech.finished'
+                      ? `${payload.contestantId} finished ${payload.utteranceId}`
+                      : JSON.stringify(payload).slice(0, 72);
+
+      ue5State.packets.unshift({ time: formatClock(), direction, type: payload.type, summary, payload });
+      if (ue5State.packets.length > 36) ue5State.packets.pop();
+
+      const cntEl = document.getElementById('ue5PktCount');
+      const logEl = document.getElementById('ue5Log');
+      const preEl = document.getElementById('ue5JsonPreview');
+      if (cntEl) cntEl.textContent = `${ue5State.totalCount} packets`;
+      if (logEl) {
+        logEl.innerHTML = ue5State.packets
+          .map((p) => `<div><span style="color:#64748b">[${p.time}]</span> <span style="color:${p.direction.startsWith('OUT') ? '#38bdf8' : '#34d399'}">${p.direction}</span> <strong style="color:#f8fafc">${p.type}</strong> <span style="color:#cbd5e1">${p.summary}</span></div>`)
+          .join('');
+      }
+      if (preEl) {
+        preEl.textContent = JSON.stringify(payload, null, 2);
+      }
+    }
+
+    function emitUe5Command(payload) {
+      if (ue5State.liveConnected) return; // When connected to real bridge, stream real server packets instead
+      logUe5Packet('OUT -> UE5', { ts: Date.now(), ...payload });
+      if (payload.type === 'agent.move') {
+        setTimeout(() => {
+          if (!ue5State.liveConnected) {
+            logUe5Packet('IN  <- UE5', { type: 'agent.arrived', contestantId: payload.contestantId, zone: payload.targetZone, location: payload.location });
+          }
+        }, 700);
+      } else if (payload.type === 'agent.speak') {
+        setTimeout(() => {
+          if (!ue5State.liveConnected) {
+            logUe5Packet('IN  <- UE5', { type: 'speech.finished', contestantId: payload.contestantId, utteranceId: payload.utteranceId });
+          }
+        }, 2200);
+      }
+    }
+
+    // Wrap showrunner functions so every action in the broadcast streams authentic UE5 MetaHuman packets!
+    const _origSetCamera = setCamera;
+    setCamera = function(mode) {
+      _origSetCamera(mode);
+      const map = {
+        wide: ['CAM_01_WIDE', 24],
+        firepit: ['CAM_02_FIREPIT', 35],
+        arena: ['CAM_03_ARENA', 28],
+        confessional: ['CAM_04_DIARY', 85],
+        drone: ['CAM_05_DRONE', 50],
+      };
+      const [cameraId, focalLengthMm] = map[mode] || ['CAM_01_WIDE', 24];
+      emitUe5Command({
+        type: 'camera.cut',
+        cameraId,
+        targetContestantId: mode === 'drone' || mode === 'confessional' ? state.followId : undefined,
+        blendTimeSec: mode === 'confessional' ? 0.35 : 0.65,
+        focalLengthMm,
+        reason: state.chyronTag,
+      });
+    };
+
+    const _origConfessional = triggerConfessional;
+    triggerConfessional = function(specificId) {
+      _origConfessional(specificId);
+      if (state.confessional) {
+        const c = getById(state.confessional.id);
+        if (c) {
+          emitUe5Command({ type: 'agent.move', contestantId: c.id, targetZone: 'diary_room', location: { x: 520, y: -320, z: 0 }, speedCmPerSec: 185, stance: 'walk' });
+          emitUe5Command({ type: 'agent.emote', contestantId: c.id, montage: 'sit_diary', emotion: state.confessional.mood, intensity: 0.88 });
+          emitUe5Command({
+            type: 'agent.speak',
+            utteranceId: `utt_${++ue5State.uttSeq}`,
+            contestantId: c.id,
+            text: state.confessional.text,
+            emotion: state.confessional.mood,
+            voiceId: `eleven_${c.id}_v1`,
+            lipSyncMode: 'audio2face_grpc',
+            visemesCount: Math.max(36, Math.round(state.confessional.text.length * 0.65)),
+          });
+        }
+      }
+    };
+
+    const _origChallenge = startSurvivalChallenge;
+    startSurvivalChallenge = function() {
+      _origChallenge();
+      emitUe5Command({ type: 'world.event', eventType: 'challenge_start', location: { x: 480, y: 260, z: 35 }, fxColor: '#f59e0b', durationSec: 12, label: state.challenge?.name || 'SURVIVAL GAME' });
+      aliveCast().slice(0, 3).forEach((c, i) => {
+        emitUe5Command({ type: 'agent.move', contestantId: c.id, targetZone: 'arena', location: { x: 340 + i * 130, y: 180, z: 35 }, speedCmPerSec: 380, stance: 'sprint' });
+      });
+    };
+
+    const _origDrop = triggerSponsoredDrop;
+    triggerSponsoredDrop = function() {
+      _origDrop();
+      emitUe5Command({ type: 'world.event', eventType: 'supply_drop', location: { x: -460, y: -180, z: 0 }, fxColor: '#10b981', durationSec: 3.5, label: '+4 Emergency Rations ($25)' });
+    };
+
+    const _origLeak = triggerLeakSecret;
+    triggerLeakSecret = function() {
+      _origLeak();
+      emitUe5Command({ type: 'world.event', eventType: 'secret_leak', location: { x: 0, y: 120, z: 0 }, fxColor: '#f43f5e', durationSec: 4.5, label: 'Diary Room Betrayal Broadcast ($100)' });
+    };
+
+    const _origStorm = triggerBlackoutStorm;
+    triggerBlackoutStorm = function() {
+      _origStorm();
+      emitUe5Command({ type: 'world.event', eventType: 'blackout_storm', location: { x: 0, y: 0, z: 450 }, fxColor: '#818cf8', durationSec: 18, label: 'Niagara Rain + Floodlight Blackout ($50)' });
+    };
+
+    // Rebind showrunner buttons to the UE5-emitting wrappers
+    document.getElementById('actChallenge').onclick = startSurvivalChallenge;
+    document.getElementById('actConfessional').onclick = () => triggerConfessional();
+    document.getElementById('actSupply').onclick = triggerSponsoredDrop;
+    document.getElementById('actLeak').onclick = triggerLeakSecret;
+    document.getElementById('actStorm').onclick = triggerBlackoutStorm;
+
+    // Quick-jump header button to UE5 Bridge tab
+    document.getElementById('btnOpenUe5').onclick = () => {
+      document.querySelectorAll('.tab-btn').forEach((b) => (b.dataset.active = b.dataset.tab === 'ue5' ? 'true' : 'false'));
+      document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('hidden', p.id !== 'tab-ue5'));
+    };
+
+    // Optional live WebSocket bridge connection (when running npm run ue5:bridge locally)
+    document.getElementById('ue5WsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const url = document.getElementById('ue5WsUrl').value.trim();
+      const badge = document.getElementById('ue5StatusBadge');
+      if (ue5State.ws) { try { ue5State.ws.close(); } catch {} ue5State.ws = null; }
+      try {
+        const ws = new WebSocket(url);
+        ue5State.ws = ws;
+        badge.textContent = 'Connecting...';
+        ws.onopen = () => {
+          ue5State.liveConnected = true;
+          badge.textContent = 'WS LIVE CONNECTED';
+          logUe5Packet('IN  <- UE5', { type: 'ws.connected', url });
+        };
+        ws.onmessage = (ev) => {
+          try { logUe5Packet('OUT -> UE5', JSON.parse(ev.data)); } catch {}
+        };
+        ws.onerror = () => {
+          ue5State.liveConnected = false;
+          badge.textContent = 'UE5.5 SIM · 60 FPS';
+        };
+        ws.onclose = () => {
+          ue5State.liveConnected = false;
+          badge.textContent = 'UE5.5 SIM · 60 FPS';
+        };
+      } catch {
+        badge.textContent = 'UE5.5 SIM · 60 FPS';
+      }
+    });
+
+    // Seed initial UE5.5 handshake packet
+    logUe5Packet('IN  <- UE5', {
+      type: 'ue5.hello',
+      engineVersion: 'Unreal Engine 5.5.1',
+      mapName: 'Map_CompoundEden',
+      metahumansLoaded: ['maya', 'marcus', 'zara', 'devon', 'elena', 'kai'],
+      audio2faceReady: true,
+      fps: 60,
     });
 
     const reelModal = document.getElementById("reelModal");
