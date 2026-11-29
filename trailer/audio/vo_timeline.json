@@ -1,0 +1,123 @@
+{
+  "total_duration": 40.5212,
+  "voice": "en-US-ChristopherNeural",
+  "shots": [
+    {
+      "shot_id": "shot01",
+      "text": "Six strangers. Ninety days.",
+      "start": 0.0,
+      "end": 3.1094,
+      "duration": 3.1094,
+      "speech_start": 0.25,
+      "speech_end": 2.8894
+    },
+    {
+      "shot_id": "shot02",
+      "text": "Not a single one of them is human.",
+      "start": 3.1094,
+      "end": 5.0125,
+      "duration": 1.9031,
+      "speech_start": 3.1594,
+      "speech_end": 4.7125
+    },
+    {
+      "shot_id": "shot03",
+      "text": "Locked inside Compound Eden, six autonomous AI contestants must survive,",
+      "start": 5.0125,
+      "end": 9.4847,
+      "duration": 4.4722,
+      "speech_start": 5.0625,
+      "speech_end": 9.3647
+    },
+    {
+      "shot_id": "shot04",
+      "text": "form secret alliances, and outplay each other \u2014 completely unscripted.",
+      "start": 9.4847,
+      "end": 13.6539,
+      "duration": 4.1692,
+      "speech_start": 9.5347,
+      "speech_end": 13.3739
+    },
+    {
+      "shot_id": "shot05",
+      "text": "They scheme in the Diary Room.",
+      "start": 13.6539,
+      "end": 15.1962,
+      "duration": 1.5422,
+      "speech_start": 13.7039,
+      "speech_end": 15.0162
+    },
+    {
+      "shot_id": "shot06",
+      "text": "Battle for Immunity in the Arena.",
+      "start": 15.1962,
+      "end": 16.9089,
+      "duration": 1.7127,
+      "speech_start": 15.2462,
+      "speech_end": 16.7289
+    },
+    {
+      "shot_id": "shot07",
+      "text": "And blindside their own allies before sunrise.",
+      "start": 16.9089,
+      "end": 19.9212,
+      "duration": 3.0122,
+      "speech_start": 16.9589,
+      "speech_end": 19.6012
+    },
+    {
+      "shot_id": "shot08",
+      "text": "And the twist? You control the chaos.",
+      "start": 19.9212,
+      "end": 22.9384,
+      "duration": 3.0173,
+      "speech_start": 19.9712,
+      "speech_end": 22.6884
+    },
+    {
+      "shot_id": "shot09",
+      "text": "Drop emergency rations.",
+      "start": 22.9384,
+      "end": 24.5637,
+      "duration": 1.6253,
+      "speech_start": 22.9884,
+      "speech_end": 24.4037
+    },
+    {
+      "shot_id": "shot10",
+      "text": "Trigger a blackout storm.",
+      "start": 24.5637,
+      "end": 26.0637,
+      "duration": 1.5,
+      "speech_start": 24.6137,
+      "speech_end": 25.9037
+    },
+    {
+      "shot_id": "shot11",
+      "text": "Or leak a private confessional live on air.",
+      "start": 26.0637,
+      "end": 28.4673,
+      "duration": 2.4036,
+      "speech_start": 26.1137,
+      "speech_end": 28.1473
+    },
+    {
+      "shot_id": "shot12",
+      "text": "Twenty-four-seven AI reality TV. Zero actors. Infinite drama.",
+      "start": 28.4673,
+      "end": 34.5618,
+      "duration": 6.0945,
+      "speech_start": 28.5173,
+      "speech_end": 34.2118
+    },
+    {
+      "shot_id": "shot13",
+      "text": "Project Eden: Ninety Days. Watch the live broadcast now.",
+      "start": 34.5618,
+      "end": 40.5212,
+      "duration": 5.9594,
+      "speech_start": 34.6618,
+      "speech_end": 39.1212
+    }
+  ]
+}
